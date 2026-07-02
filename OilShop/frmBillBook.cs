@@ -532,6 +532,16 @@ namespace OilShop
 
         private void btnWazanSave_Click(object sender, EventArgs e)
         {
+            // Bakaya (= Band - Bill) must be fully accounted for by Matti + Bardana.
+            double bakaya, matti, bardana;
+            double.TryParse(hbakaya.Text, out bakaya);
+            double.TryParse(hmatti.Text, out matti);
+            double.TryParse(hbardana.Text, out bardana);
+            if (Math.Abs((matti + bardana) - bakaya) > 0.001)
+            {
+                MessageBox.Show("Matti + Bardana must equal Bakaya (" + bakaya.ToString("0.###") + ").\nPlease correct the values before saving.", "Wazan not balanced", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             SaveWazanToBill();
             MessageBox.Show("Wazan detail saved.", "Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
