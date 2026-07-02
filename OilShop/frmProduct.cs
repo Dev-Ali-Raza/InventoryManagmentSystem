@@ -27,9 +27,28 @@ namespace OilShop
 
         private void frmProduct_Load(object sender, EventArgs e)
         {
-            pcode.Focus();
             gettypedata();
+            getpcode();
             LoadRecords();
+            pname.Focus();
+        }
+
+        // Auto-generate the product code as the next integer (1, 2, 3, ...).
+        public void getpcode()
+        {
+            try
+            {
+                cn.Open();
+                cm = new SqlCommand("select ISNULL(MAX(CAST(pcode AS INT)),0)+1 as np from tblProduct where pcode NOT LIKE '%[^0-9]%' AND LEN(pcode) > 0", cn);
+                object o = cm.ExecuteScalar();
+                cn.Close();
+                pcode.Text = (o == null || o == DBNull.Value) ? "1" : o.ToString();
+            }
+            catch (Exception)
+            {
+                cn.Close();
+                pcode.Text = "1";
+            }
         }
 
         public void gettypedata()
@@ -124,11 +143,10 @@ namespace OilShop
 
         public void clear()
         {
-            pcode.Clear();
             pname.Clear();
-
             pcode.Enabled = true;
-            pcode.Focus();
+            getpcode();
+            pname.Focus();
         }
 
         public void LoadRecords()
@@ -150,7 +168,7 @@ namespace OilShop
         {
             if (e.KeyCode == Keys.Enter)
             {
-                ptype.Focus();
+                btnSave.Focus();
             }
         }
 

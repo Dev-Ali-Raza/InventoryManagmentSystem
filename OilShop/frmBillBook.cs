@@ -30,7 +30,7 @@ namespace OilShop
             getbillnosale();
             getcustomer();
             getproductname();
-
+            label2.Text = sale.Checked ? "SALE" : "PURCHASE";
             date1.Focus();
 
         }
@@ -356,12 +356,18 @@ namespace OilShop
                 ledger.Rows.Clear();
                 cname.Text = "";
                 despr.Clear();
+                hband.Clear();
+                hbill.Clear();
+                hbakaya.Clear();
+                hmatti.Clear();
+                hbardana.Clear();
+                hremarks.Clear();
                 cname.Enabled = true;
                 int i = 0;
                 double total = 0;
                 int item = 0;
                 cn.Open();
-                cm = new SqlCommand("select c.Date,c.cname,c.despr,c.pdes,c.type,c.id,c.pcode,p.pname,c.price,c.qty,c.total from tblSale  as c inner join tblProduct as p on c.pcode = p.pcode where Billno like '" + Billno.Text + "'  order by id" , cn);
+                cm = new SqlCommand("select c.Date,c.cname,c.despr,c.pdes,c.type,c.id,c.pcode,p.pname,c.price,c.qty,c.total,c.bandwazan,c.billwazan,c.bakaya,c.matti,c.bardana,c.remarks from tblSale  as c inner join tblProduct as p on c.pcode = p.pcode where Billno like '" + Billno.Text + "'  order by id" , cn);
                 dr = cm.ExecuteReader();
                 while (dr.Read())
                 {
@@ -371,6 +377,12 @@ namespace OilShop
                     date1.Text = dr["Date"].ToString();
                     cname.Text = dr["cname"].ToString();
                     despr.Text = dr["despr"].ToString();
+                    hband.Text = dr["bandwazan"].ToString();
+                    hbill.Text = dr["billwazan"].ToString();
+                    hbakaya.Text = dr["bakaya"].ToString();
+                    hmatti.Text = dr["matti"].ToString();
+                    hbardana.Text = dr["bardana"].ToString();
+                    hremarks.Text = dr["remarks"].ToString();
                     cname.Enabled = false;
                 }
                 totalbalance.Text = total.ToString("#,#0.00");
@@ -396,12 +408,18 @@ namespace OilShop
                 ledger.Rows.Clear();
                 cname.Text = "";
                 despr.Clear();
+                hband.Clear();
+                hbill.Clear();
+                hbakaya.Clear();
+                hmatti.Clear();
+                hbardana.Clear();
+                hremarks.Clear();
                 cname.Enabled = true;
                 int i = 0;
                 double total = 0;
                 int item = 0;
                 cn.Open();
-                cm = new SqlCommand("select c.Date,c.cname,c.despr,c.pdes,c.type,c.id,c.pcode,p.pname,c.price,c.qty,c.total from tblPurchase  as c inner join tblProduct as p on c.pcode = p.pcode where Billno like '" + Billno.Text + "' order by id", cn);
+                cm = new SqlCommand("select c.Date,c.cname,c.despr,c.pdes,c.type,c.id,c.pcode,p.pname,c.price,c.qty,c.total,c.bandwazan,c.billwazan,c.bakaya,c.matti,c.bardana,c.remarks from tblPurchase  as c inner join tblProduct as p on c.pcode = p.pcode where Billno like '" + Billno.Text + "' order by id", cn);
                 dr = cm.ExecuteReader();
                 while (dr.Read())
                 {
@@ -411,6 +429,12 @@ namespace OilShop
                     date1.Text = dr["Date"].ToString();
                     cname.Text = dr["cname"].ToString();
                     despr.Text = dr["despr"].ToString();
+                    hband.Text = dr["bandwazan"].ToString();
+                    hbill.Text = dr["billwazan"].ToString();
+                    hbakaya.Text = dr["bakaya"].ToString();
+                    hmatti.Text = dr["matti"].ToString();
+                    hbardana.Text = dr["bardana"].ToString();
+                    hremarks.Text = dr["remarks"].ToString();
                     cname.Enabled = false;
                 }
                 totalbalance.Text = total.ToString("#,#0.00");
@@ -433,6 +457,12 @@ namespace OilShop
             cname.Enabled = true;
             cname.SelectedIndex = -1;
             despr.Clear();
+            hband.Clear();
+            hbill.Clear();
+            hbakaya.Clear();
+            hmatti.Clear();
+            hbardana.Clear();
+            hremarks.Clear();
             pcode.Clear();
             this.pname.SelectedIndex = -1;
             pdes.Clear();
@@ -467,6 +497,7 @@ namespace OilShop
             getbillnopurchase();
             clear();
             getcustomer();
+            label2.Text = sale.Checked ? "SALE" : "PURCHASE";
             date1.Focus();
         }
 
@@ -475,12 +506,61 @@ namespace OilShop
             getbillnosale();
             clear();
             getcustomer();
+            label2.Text = sale.Checked ? "SALE" : "PURCHASE";
             date1.Focus();
         }
 
         private void btnUnlock_Click(object sender, EventArgs e)
         {
             cname.Enabled = true;
+        }
+
+        private void hwazan_ComputeBakaya(object sender, EventArgs e)
+        {
+            ComputeBakaya();
+        }
+
+        // Bakaya = Band Wazan Wasul - Bill Wazan Wasul (read-only, auto-calculated)
+        private void ComputeBakaya()
+        {
+            double band, bill;
+            if (double.TryParse(hband.Text, out band) && double.TryParse(hbill.Text, out bill))
+                hbakaya.Text = (band - bill).ToString("0.###");
+            else
+                hbakaya.Text = "";
+        }
+
+        private void btnWazanSave_Click(object sender, EventArgs e)
+        {
+            SaveWazanToBill();
+            MessageBox.Show("Wazan detail saved.", "Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        // Apply the entered wazan/deduction values to every row already saved for this bill.
+        // (New rows added afterwards pick the values up via the insert path.)
+        private void SaveWazanToBill()
+        {
+            if (Billno.Text == string.Empty)
+                return;
+            try
+            {
+                string table = sale.Checked ? "tblSale" : "tblPurchase";
+                cn.Open();
+                cm = new SqlCommand("update " + table + " set bandwazan=@bandwazan,billwazan=@billwazan,bakaya=@bakaya,matti=@matti,bardana=@bardana,remarks=@remarks where Billno = '" + Billno.Text + "'", cn);
+                cm.Parameters.AddWithValue("@bandwazan", hband.Text);
+                cm.Parameters.AddWithValue("@billwazan", hbill.Text);
+                cm.Parameters.AddWithValue("@bakaya", hbakaya.Text);
+                cm.Parameters.AddWithValue("@matti", hmatti.Text);
+                cm.Parameters.AddWithValue("@bardana", hbardana.Text);
+                cm.Parameters.AddWithValue("@remarks", hremarks.Text);
+                cm.ExecuteNonQuery();
+                cn.Close();
+            }
+            catch (Exception ex)
+            {
+                cn.Close();
+                MessageBox.Show(ex.Message);
+            }
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -613,10 +693,16 @@ namespace OilShop
                 if (sale.Checked == true)
                 {
                     cn.Open();
-                    cm = new SqlCommand("Update tblSale set Date=@Date,cname=@cname,despr=@despr where Billno = '" + Billno.Text + "'", cn);
+                    cm = new SqlCommand("Update tblSale set Date=@Date,cname=@cname,despr=@despr,bandwazan=@bandwazan,billwazan=@billwazan,bakaya=@bakaya,matti=@matti,bardana=@bardana,remarks=@remarks where Billno = '" + Billno.Text + "'", cn);
                     cm.Parameters.AddWithValue("@Date", date1.Value.ToShortDateString());
                     cm.Parameters.AddWithValue("@cname", cname.Text);
                     cm.Parameters.AddWithValue("@despr", despr.Text);
+                    cm.Parameters.AddWithValue("@bandwazan", hband.Text);
+                    cm.Parameters.AddWithValue("@billwazan", hbill.Text);
+                    cm.Parameters.AddWithValue("@bakaya", hbakaya.Text);
+                    cm.Parameters.AddWithValue("@matti", hmatti.Text);
+                    cm.Parameters.AddWithValue("@bardana", hbardana.Text);
+                    cm.Parameters.AddWithValue("@remarks", hremarks.Text);
                     cm.ExecuteNonQuery();
                     cn.Close();
 
@@ -635,10 +721,16 @@ namespace OilShop
                 else
                 {
                     cn.Open();
-                    cm = new SqlCommand("Update tblPurchase set Date=@Date,cname=@cname,despr=@despr where Billno = '" + Billno.Text + "'", cn);
+                    cm = new SqlCommand("Update tblPurchase set Date=@Date,cname=@cname,despr=@despr,bandwazan=@bandwazan,billwazan=@billwazan,bakaya=@bakaya,matti=@matti,bardana=@bardana,remarks=@remarks where Billno = '" + Billno.Text + "'", cn);
                     cm.Parameters.AddWithValue("@Date", date1.Value.ToShortDateString());
                     cm.Parameters.AddWithValue("@cname", cname.Text);
                     cm.Parameters.AddWithValue("@despr", despr.Text);
+                    cm.Parameters.AddWithValue("@bandwazan", hband.Text);
+                    cm.Parameters.AddWithValue("@billwazan", hbill.Text);
+                    cm.Parameters.AddWithValue("@bakaya", hbakaya.Text);
+                    cm.Parameters.AddWithValue("@matti", hmatti.Text);
+                    cm.Parameters.AddWithValue("@bardana", hbardana.Text);
+                    cm.Parameters.AddWithValue("@remarks", hremarks.Text);
                     cm.ExecuteNonQuery();
                     cn.Close();
 
@@ -1006,7 +1098,7 @@ namespace OilShop
 
 
                         cn.Open();
-                        cm = new SqlCommand("insert into tblSale(Date,Billno,cname,pcode,pname,price,qty,type,mode,despr,pdes,Total)values(@Date,@Billno,@cname,@pcode,@pname,@price,@qty,@type,@mode,@despr,@pdes,@Total)", cn);
+                        cm = new SqlCommand("insert into tblSale(Date,Billno,cname,pcode,pname,price,qty,type,mode,despr,pdes,Total,bandwazan,billwazan,bakaya,matti,bardana,remarks)values(@Date,@Billno,@cname,@pcode,@pname,@price,@qty,@type,@mode,@despr,@pdes,@Total,@bandwazan,@billwazan,@bakaya,@matti,@bardana,@remarks)", cn);
                         cm.Parameters.AddWithValue("@Date", date1.Value);
                         cm.Parameters.AddWithValue("@Billno", Billno.Text);
                         cm.Parameters.AddWithValue("@cname", cname.Text);
@@ -1042,6 +1134,12 @@ namespace OilShop
                         cm.Parameters.AddWithValue("@mode", "Credit");
                         cm.Parameters.AddWithValue("@despr", despr.Text);
                         cm.Parameters.AddWithValue("@pdes", pdes.Text);
+                        cm.Parameters.AddWithValue("@bandwazan", hband.Text);
+                        cm.Parameters.AddWithValue("@billwazan", hbill.Text);
+                        cm.Parameters.AddWithValue("@bakaya", hbakaya.Text);
+                        cm.Parameters.AddWithValue("@matti", hmatti.Text);
+                        cm.Parameters.AddWithValue("@bardana", hbardana.Text);
+                        cm.Parameters.AddWithValue("@remarks", hremarks.Text);
                         cm.ExecuteNonQuery();
                         cn.Close();
 
@@ -1129,7 +1227,7 @@ namespace OilShop
                             price = Double.Parse(ptotal.Text).ToString();
 
                         cn.Open();
-                        cm = new SqlCommand("insert into tblPurchase(Date,Billno,cname,pcode,pname,price,qty,type,mode,despr,pdes,Total)values(@Date,@Billno,@cname,@pcode,@pname,@price,@qty,@type,@mode,@despr,@pdes,@Total)", cn);
+                        cm = new SqlCommand("insert into tblPurchase(Date,Billno,cname,pcode,pname,price,qty,type,mode,despr,pdes,Total,bandwazan,billwazan,bakaya,matti,bardana,remarks)values(@Date,@Billno,@cname,@pcode,@pname,@price,@qty,@type,@mode,@despr,@pdes,@Total,@bandwazan,@billwazan,@bakaya,@matti,@bardana,@remarks)", cn);
                         cm.Parameters.AddWithValue("@Date", date1.Value);
                         cm.Parameters.AddWithValue("@Billno", Billno.Text);
                         cm.Parameters.AddWithValue("@cname", cname.Text);
@@ -1165,6 +1263,12 @@ namespace OilShop
                         cm.Parameters.AddWithValue("@mode", "Credit");
                         cm.Parameters.AddWithValue("@despr", despr.Text);
                         cm.Parameters.AddWithValue("@pdes", pdes.Text);
+                        cm.Parameters.AddWithValue("@bandwazan", hband.Text);
+                        cm.Parameters.AddWithValue("@billwazan", hbill.Text);
+                        cm.Parameters.AddWithValue("@bakaya", hbakaya.Text);
+                        cm.Parameters.AddWithValue("@matti", hmatti.Text);
+                        cm.Parameters.AddWithValue("@bardana", hbardana.Text);
+                        cm.Parameters.AddWithValue("@remarks", hremarks.Text);
                         cm.ExecuteNonQuery();
                         cn.Close();
 
@@ -1639,12 +1743,18 @@ namespace OilShop
                 ledger.Rows.Clear();
                 cname.Text = "";
                 despr.Clear();
+                hband.Clear();
+                hbill.Clear();
+                hbakaya.Clear();
+                hmatti.Clear();
+                hbardana.Clear();
+                hremarks.Clear();
                 cname.Enabled = true;
                 int i = 0;
                 double total = 0;
                 int item = 0;
                 cn.Open();
-                cm = new SqlCommand("select c.Date,c.cname,c.despr,c.pdes,c.type,c.id,c.pcode,p.pname,c.price,c.qty,c.total from tblSale  as c inner join tblProduct as p on c.pcode = p.pcode where Billno like '" + Billno.Text + "' and p.pname like '%" + txtSearch.Text + "%' order by id", cn);
+                cm = new SqlCommand("select c.Date,c.cname,c.despr,c.pdes,c.type,c.id,c.pcode,p.pname,c.price,c.qty,c.total,c.bandwazan,c.billwazan,c.bakaya,c.matti,c.bardana,c.remarks from tblSale  as c inner join tblProduct as p on c.pcode = p.pcode where Billno like '" + Billno.Text + "' and p.pname like '%" + txtSearch.Text + "%' order by id", cn);
                 dr = cm.ExecuteReader();
                 while (dr.Read())
                 {
@@ -1654,6 +1764,12 @@ namespace OilShop
                     date1.Text = dr["Date"].ToString();
                     cname.Text = dr["cname"].ToString();
                     despr.Text = dr["despr"].ToString();
+                    hband.Text = dr["bandwazan"].ToString();
+                    hbill.Text = dr["billwazan"].ToString();
+                    hbakaya.Text = dr["bakaya"].ToString();
+                    hmatti.Text = dr["matti"].ToString();
+                    hbardana.Text = dr["bardana"].ToString();
+                    hremarks.Text = dr["remarks"].ToString();
                     cname.Enabled = false;
                 }
                 dr.Close();
@@ -1674,12 +1790,18 @@ namespace OilShop
                 ledger.Rows.Clear();
                 cname.Text = "";
                 despr.Clear();
+                hband.Clear();
+                hbill.Clear();
+                hbakaya.Clear();
+                hmatti.Clear();
+                hbardana.Clear();
+                hremarks.Clear();
                 cname.Enabled = true;
                 int i = 0;
                 double total = 0;
                 int item = 0;
                 cn.Open();
-                cm = new SqlCommand("select c.Date,c.cname,c.despr,c.pdes,c.type,c.id,c.pcode,p.pname,c.price,c.qty,c.total from tblPurchase  as c inner join tblProduct as p on c.pcode = p.pcode where Billno like '" + Billno.Text + "' and p.pname like '%" + txtSearch.Text + "%' order by id", cn);
+                cm = new SqlCommand("select c.Date,c.cname,c.despr,c.pdes,c.type,c.id,c.pcode,p.pname,c.price,c.qty,c.total,c.bandwazan,c.billwazan,c.bakaya,c.matti,c.bardana,c.remarks from tblPurchase  as c inner join tblProduct as p on c.pcode = p.pcode where Billno like '" + Billno.Text + "' and p.pname like '%" + txtSearch.Text + "%' order by id", cn);
                 dr = cm.ExecuteReader();
                 while (dr.Read())
                 {
@@ -1689,6 +1811,12 @@ namespace OilShop
                     date1.Text = dr["Date"].ToString();
                     cname.Text = dr["cname"].ToString();
                     despr.Text = dr["despr"].ToString();
+                    hband.Text = dr["bandwazan"].ToString();
+                    hbill.Text = dr["billwazan"].ToString();
+                    hbakaya.Text = dr["bakaya"].ToString();
+                    hmatti.Text = dr["matti"].ToString();
+                    hbardana.Text = dr["bardana"].ToString();
+                    hremarks.Text = dr["remarks"].ToString();
                     cname.Enabled = false;
                 }
                 dr.Close();

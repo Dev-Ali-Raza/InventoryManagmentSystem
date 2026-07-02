@@ -229,7 +229,8 @@
             this.label8.Size = new System.Drawing.Size(160, 17);
             this.label8.TabIndex = 80;
             this.label8.Text = "STOCK / OTHER REPORTS";
-            // 
+            this.label8.Visible = false;
+            //
             // btnSave
             // 
             this.btnSave.BackColor = System.Drawing.Color.DarkRed;
@@ -333,6 +334,7 @@
             this.productwisestock.TabIndex = 87;
             this.productwisestock.Text = "PRODUCT WISE STOCK";
             this.productwisestock.UseVisualStyleBackColor = false;
+            this.productwisestock.Visible = false;
             this.productwisestock.Click += new System.EventHandler(this.productwisestock_Click);
             // 
             // productswise
@@ -348,6 +350,7 @@
             this.productswise.TabIndex = 88;
             this.productswise.Text = "PRODUCTS WISE STOCK";
             this.productswise.UseVisualStyleBackColor = false;
+            this.productswise.Visible = false;
             this.productswise.Click += new System.EventHandler(this.productswise_Click);
             // 
             // profitratoio
@@ -363,6 +366,7 @@
             this.profitratoio.TabIndex = 89;
             this.profitratoio.Text = "PROFIT RATIO ALL PRODUCT";
             this.profitratoio.UseVisualStyleBackColor = false;
+            this.profitratoio.Visible = false;
             this.profitratoio.Click += new System.EventHandler(this.profitratoio_Click);
             // 
             // btnprofit
@@ -378,6 +382,7 @@
             this.btnprofit.TabIndex = 90;
             this.btnprofit.Text = "PROFIT RATIO PRODUCT WJSE";
             this.btnprofit.UseVisualStyleBackColor = false;
+            this.btnprofit.Visible = false;
             this.btnprofit.Click += new System.EventHandler(this.btnprofit_Click);
             // 
             // txtCustomer
@@ -463,6 +468,7 @@
             this.allproductsstock.TabIndex = 93;
             this.allproductsstock.Text = "ALL PRODUCTS WISE STOCK";
             this.allproductsstock.UseVisualStyleBackColor = false;
+            this.allproductsstock.Visible = false;
             this.allproductsstock.Click += new System.EventHandler(this.allproductsstock_Click);
             // 
             // producttype
@@ -475,7 +481,8 @@
             this.producttype.Name = "producttype";
             this.producttype.Size = new System.Drawing.Size(179, 204);
             this.producttype.TabIndex = 94;
-            // 
+            this.producttype.Visible = false;
+            //
             // label9
             // 
             this.label9.AutoSize = true;
@@ -486,7 +493,8 @@
             this.label9.Size = new System.Drawing.Size(101, 17);
             this.label9.TabIndex = 95;
             this.label9.Text = "PRODUCT TYPE";
-            // 
+            this.label9.Visible = false;
+            //
             // btntypestock
             // 
             this.btntypestock.BackColor = System.Drawing.Color.DarkRed;
@@ -500,6 +508,7 @@
             this.btntypestock.TabIndex = 96;
             this.btntypestock.Text = "PRODUCT TYPE WISE STOCK";
             this.btntypestock.UseVisualStyleBackColor = false;
+            this.btntypestock.Visible = false;
             this.btntypestock.Click += new System.EventHandler(this.btntypestock_Click);
             // 
             // btnprofitdate
@@ -515,6 +524,7 @@
             this.btnprofitdate.TabIndex = 97;
             this.btnprofitdate.Text = "PROFIT RATIO DATE WISE";
             this.btnprofitdate.UseVisualStyleBackColor = false;
+            this.btnprofitdate.Visible = false;
             this.btnprofitdate.Click += new System.EventHandler(this.btnprofitdate_Click);
             // 
             // button3
@@ -530,6 +540,7 @@
             this.button3.TabIndex = 101;
             this.button3.Text = "PARTY WISE SODA REMAINING";
             this.button3.UseVisualStyleBackColor = false;
+            this.button3.Visible = false;
             this.button3.Click += new System.EventHandler(this.button3_Click);
             // 
             // button4
@@ -545,6 +556,7 @@
             this.button4.TabIndex = 100;
             this.button4.Text = "PRODUCT WISE SODA REMAINING";
             this.button4.UseVisualStyleBackColor = false;
+            this.button4.Visible = false;
             this.button4.Click += new System.EventHandler(this.button4_Click);
             // 
             // button5
@@ -560,6 +572,7 @@
             this.button5.TabIndex = 99;
             this.button5.Text = "REMAING SODE";
             this.button5.UseVisualStyleBackColor = false;
+            this.button5.Visible = false;
             this.button5.Click += new System.EventHandler(this.button5_Click);
             // 
             // label10
@@ -572,7 +585,8 @@
             this.label10.Size = new System.Drawing.Size(133, 17);
             this.label10.TabIndex = 98;
             this.label10.Text = "SODA SIDE REPORTS";
-            // 
+            this.label10.Visible = false;
+            //
             // button6
             // 
             this.button6.BackColor = System.Drawing.Color.DarkRed;
@@ -586,6 +600,7 @@
             this.button6.TabIndex = 102;
             this.button6.Text = "COMPLETE SODE";
             this.button6.UseVisualStyleBackColor = false;
+            this.button6.Visible = false;
             this.button6.Click += new System.EventHandler(this.button6_Click);
             // 
             // button7
@@ -601,6 +616,7 @@
             this.button7.TabIndex = 104;
             this.button7.Text = "PARTY WISE SODA COMPLETED";
             this.button7.UseVisualStyleBackColor = false;
+            this.button7.Visible = false;
             this.button7.Click += new System.EventHandler(this.button7_Click);
             // 
             // button8
@@ -616,6 +632,7 @@
             this.button8.TabIndex = 103;
             this.button8.Text = "PRODUCT WISE SODA COMPLETED";
             this.button8.UseVisualStyleBackColor = false;
+            this.button8.Visible = false;
             this.button8.Click += new System.EventHandler(this.button8_Click);
             // 
             // frmReports

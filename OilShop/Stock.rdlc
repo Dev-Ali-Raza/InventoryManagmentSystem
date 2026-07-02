@@ -237,7 +237,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>QUANTITY</Value>
+                              <Value>Weight</Value>
                               <Style>
                                 <FontFamily>Tahoma</FontFamily>
                                 <FontSize>11pt</FontSize>
@@ -495,20 +495,13 @@
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>F.J Traders</Value>
-                  <Style>
-                    <FontFamily>Calibri</FontFamily>
-                    <FontSize>20pt</FontSize>
-                  </Style>
-                </TextRun>
-              </TextRuns>
-              <Style />
+                  <Value>Huzaifa Old Scrap Dealer</Value><Style><FontFamily>Calibri</FontFamily><FontSize>16pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style>
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox1</rd:DefaultName>
-          <Left>2.51347in</Left>
+          <Left>0in</Left>
           <Height>0.375in</Height>
-          <Width>1.3636in</Width>
+          <Width>5.9629in</Width>
           <Style>
             <Border>
               <Style>None</Style>
@@ -589,6 +582,21 @@
         </Border>
       </Style>
     </PageHeader>
+    <PageFooter>
+      <Height>0.3in</Height>
+      <PrintOnFirstPage>true</PrintOnFirstPage>
+      <PrintOnLastPage>true</PrintOnLastPage>
+      <ReportItems>
+        <Textbox Name="tbDevFooter">
+          <CanGrow>true</CanGrow>
+          <Paragraphs><Paragraph><TextRuns><TextRun><Value>DEVELOPED BY : FR SOFTWARE SOLUTIONS      ALI RAZA : 0312-7358583      HAMZA : 0313-8113962</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+          <rd:DefaultName>tbDevFooter</rd:DefaultName>
+          <Top>0.05in</Top><Left>0in</Left><Height>0.22in</Height><Width>5.96in</Width>
+          <Style><Border><Style>None</Style></Border><PaddingTop>2pt</PaddingTop></Style>
+        </Textbox>
+      </ReportItems>
+      <Style><Border><Style>None</Style></Border></Style>
+    </PageFooter>
     <LeftMargin>0.2in</LeftMargin>
     <TopMargin>0.2in</TopMargin>
     <BottomMargin>0.2in</BottomMargin>

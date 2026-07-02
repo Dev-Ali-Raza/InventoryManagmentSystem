@@ -34,6 +34,7 @@ namespace OilShop
             getcustomer();
             getproductname();
             gettypedata();
+            date2.Value = DateTime.Now.AddDays(1);   // DATE FROM defaults to tomorrow
         }
 
         public void gettypedata()

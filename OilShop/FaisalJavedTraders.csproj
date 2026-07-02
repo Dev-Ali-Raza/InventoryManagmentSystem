@@ -9,7 +9,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>OilShop</RootNamespace>
     <AssemblyName>FaisalJavedTraders</AssemblyName>
-    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
   </PropertyGroup>
@@ -48,8 +48,14 @@
       <HintPath>..\packages\MetroModernUI.1.4.0.0\lib\net\MetroFramework.Fonts.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="Microsoft.ReportViewer.Common, Version=12.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
-    <Reference Include="Microsoft.ReportViewer.WinForms, Version=12.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.ReportViewer.Common, Version=12.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">
+      <HintPath>..\packages\Microsoft.ReportViewer.Runtime.Common.12.0.2402.15\lib\Microsoft.ReportViewer.Common.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=12.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportViewer.Runtime.WinForms.12.0.2402.15\lib\Microsoft.ReportViewer.WinForms.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="Microsoft.SqlServer.Types, Version=12.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.SqlServer.Types.12.0.4100.1\lib\net40\Microsoft.SqlServer.Types.dll</HintPath>
       <Private>True</Private>
@@ -90,6 +96,12 @@
     </Compile>
     <Compile Include="frmBillBook.Designer.cs">
       <DependentUpon>frmBillBook.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmWazan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmWazan.Designer.cs">
+      <DependentUpon>frmWazan.cs</DependentUpon>
     </Compile>
     <Compile Include="frmCashBook.cs">
       <SubType>Form</SubType>
@@ -363,11 +375,12 @@
     </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
+  <!-- Deploy the RDLC report templates to the Reports\ folder the app loads them from at runtime. -->
+  <Target Name="CopyRdlcReports" AfterTargets="Build">
+    <ItemGroup>
+      <RdlcFiles Include="$(ProjectDir)*.rdlc" />
+    </ItemGroup>
+    <MakeDir Directories="$(OutDir)Reports" />
+    <Copy SourceFiles="@(RdlcFiles)" DestinationFolder="$(OutDir)Reports" SkipUnchangedFiles="false" />
   </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
 </Project>

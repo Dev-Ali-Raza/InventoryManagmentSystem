@@ -1,4 +1,4 @@
-﻿using Microsoft.Reporting.WinForms;
+using Microsoft.Reporting.WinForms;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -42,268 +42,105 @@ namespace OilShop
 
         private void BillPrintInvoice_Load(object sender, EventArgs e)
         {
-
             this.reportViewer1.RefreshReport();
         }
+
+        // ---- Data helpers (plain untyped DataTables so new columns flow through) ----
+
+        private DataTable GetInvoiceLines(string table)
+        {
+            DataTable dt = new DataTable();
+            using (SqlConnection c2 = new SqlConnection(dbcon.MyConnection()))
+            {
+                SqlDataAdapter da = new SqlDataAdapter("select c.id,c.Date,c.Billno,c.cname,c.pcode,p.pname,c.price,c.qty,c.type,c.Total,c.despr,c.pdes,c.bandwazan,c.billwazan,c.bakaya,c.matti,c.bardana,c.remarks from " + table + " as c inner join tblProduct as p on c.pcode = p.pcode where Billno like '" + fps.Billno.Text + "' order by id", c2);
+                da.Fill(dt);
+            }
+            return dt;
+        }
+
+        private DataTable GetCustomer()
+        {
+            DataTable dt = new DataTable();
+            using (SqlConnection c2 = new SqlConnection(dbcon.MyConnection()))
+            {
+                SqlDataAdapter da = new SqlDataAdapter("select * from tblCustomer where cname like '" + fps.cname.Text + "'", c2);
+                da.Fill(dt);
+            }
+            return dt;
+        }
+
+        // ---- Sale invoice (Report1.rdlc) ----
 
         public void loadReportSale()
         {
             try
             {
-                OilShopDataSet ds = new OilShopDataSet();
-                OilShopDataSet1 ds1 = new OilShopDataSet1();
-                SqlDataAdapter da = new SqlDataAdapter();
                 this.reportViewer1.LocalReport.DataSources.Clear();
                 this.reportViewer1.LocalReport.ReportPath = Application.StartupPath + @"\Reports\Report1.rdlc";
-
-                cn.Open();
-                da.SelectCommand = new SqlCommand("select c.id,c.pdes,c.type,c.Date,c.Billno,c.cname,c.pcode,p.pname,c.price,c.qty,c.Total from tblSale as c inner join tblProduct as p on c.pcode = p.pcode where Billno like '" + fps.Billno.Text + "' order by id", cn);
-                da.Fill(ds.Tables["tblSale"]);
-
-                da.SelectCommand = new SqlCommand("select * from tblCustomer where cname like '" + fps.cname.Text + "'", cn);
-                da.Fill(ds1.Tables["tblCustomer"]);
-
-                cn.Close();
-
-
-
-
-                ReportDataSource rds = new ReportDataSource("DataSet1", ds.Tables["tblSale"]);
-                reportViewer1.LocalReport.DataSources.Add(rds);
-
-                ReportDataSource rds1 = new ReportDataSource("DataSet2", ds1.Tables["tblCustomer"]);
-                reportViewer1.LocalReport.DataSources.Add(rds1);
-                reportViewer1.SetDisplayMode(Microsoft.Reporting.WinForms.DisplayMode.Normal);
-
-
-
-                /**
-              LocalReport report = new LocalReport();
-                string path = Application.StartupPath + @"\Reports\Report1.rdlc";
-                report.ReportPath = path;
-                report.DataSources.Add(new ReportDataSource("DataSet1", ds.Tables["dtSold"]));
-                ReportParameter InvoiceNo = new ReportParameter("InvoiceNo", "INVOICE NO : " + fpos.txtInvoiceNo.Text);
-                ReportParameter ptotal = new ReportParameter("ptotal", fpos.txttotal.Text);
-                ReportParameter pCash = new ReportParameter("pcash", pcash.ToString("#,##0.00"));
-                ReportParameter pChange = new ReportParameter("pchange", pchange);
-                report.SetParameters(InvoiceNo);
-                report.SetParameters(ptotal);
-                report.SetParameters(pCash);
-                report.SetParameters(pChange);
-               // report.font = new System.Drawing.Font("Arial Rounded MT Bold", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-
-
-                PrintToPrinter(report);
-                
-                //  reportViewer1.LocalReport.SubreportProcessing += new SubreportProcessingEventHandler(Token);
-    **/
-
-
-
+                this.reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("DataSet1", GetInvoiceLines("tblSale")));
+                this.reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("DataSet2", GetCustomer()));
+                this.reportViewer1.LocalReport.SetParameters(new ReportParameter("type", "ORIGINAL"));
+                this.reportViewer1.SetDisplayMode(Microsoft.Reporting.WinForms.DisplayMode.Normal);
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.InnerException.Message);
-                cn.Close();
+                MessageBox.Show(ex.Message);
             }
         }
-            public void loadReportSaleDirectO()
-        { 
+
+        public void loadReportSaleDirectO()
+        {
             try
             {
-                OilShopDataSet ds = new OilShopDataSet();
-                OilShopDataSet1 ds1 = new OilShopDataSet1();
-                SqlDataAdapter da = new SqlDataAdapter();
-                SqlDataAdapter da1 = new SqlDataAdapter();
                 LocalReport report = new LocalReport();
                 report.DataSources.Clear();
                 report.ReportPath = Application.StartupPath + @"\Reports\Report1.rdlc";
-
-                cn.Open();
-                da.SelectCommand = new SqlCommand("select c.id,c.pdes,c.type,c.Date,c.Billno,c.cname,c.pcode,p.pname,c.price,c.qty,c.Total from tblSale as c inner join tblProduct as p on c.pcode = p.pcode where Billno like '" + fps.Billno.Text + "' order by id", cn);
-                da.Fill(ds.Tables["tblSale"]);
-
-                da1.SelectCommand = new SqlCommand("select * from tblCustomer where cname like '" + fps.cname.Text + "'", cn);
-                da1.Fill(ds1.Tables["tblCustomer"]);
-                cn.Close();
-
-
-
-                ReportDataSource rds = new ReportDataSource("DataSet1", ds.Tables["tblSale"]);
-                report.DataSources.Add(rds);
-
-
-                ReportDataSource rds1 = new ReportDataSource("DataSet2", ds1.Tables["tblCustomer"]);
-                report.DataSources.Add(rds1);
-
-                ReportParameter type = new ReportParameter("type", "ORIGINAL");
-                report.SetParameters(type);
-
-
+                report.DataSources.Add(new ReportDataSource("DataSet1", GetInvoiceLines("tblSale")));
+                report.DataSources.Add(new ReportDataSource("DataSet2", GetCustomer()));
+                report.SetParameters(new ReportParameter("type", "ORIGINAL"));
                 PrintToPrinter(report);
-
-            
-
-                /**
-              LocalReport report = new LocalReport();
-                string path = Application.StartupPath + @"\Reports\Report1.rdlc";
-                report.ReportPath = path;
-                report.DataSources.Add(new ReportDataSource("DataSet1", ds.Tables["dtSold"]));
-                ReportParameter InvoiceNo = new ReportParameter("InvoiceNo", "INVOICE NO : " + fpos.txtInvoiceNo.Text);
-                ReportParameter ptotal = new ReportParameter("ptotal", fpos.txttotal.Text);
-                ReportParameter pCash = new ReportParameter("pcash", pcash.ToString("#,##0.00"));
-                ReportParameter pChange = new ReportParameter("pchange", pchange);
-                report.SetParameters(InvoiceNo);
-                report.SetParameters(ptotal);
-                report.SetParameters(pCash);
-                report.SetParameters(pChange);
-               // report.font = new System.Drawing.Font("Arial Rounded MT Bold", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-
-
-                PrintToPrinter(report);
-                
-                //  reportViewer1.LocalReport.SubreportProcessing += new SubreportProcessingEventHandler(Token);
-    **/
-
-
-
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.InnerException.Message);
-                cn.Close();
+                MessageBox.Show(ex.Message);
             }
         }
+
         public void loadReportSaleDirectD()
         {
             try
             {
-                OilShopDataSet ds = new OilShopDataSet();
-                OilShopDataSet1 ds1 = new OilShopDataSet1();
-                SqlDataAdapter da = new SqlDataAdapter();
-                SqlDataAdapter da1 = new SqlDataAdapter();
                 LocalReport report = new LocalReport();
                 report.DataSources.Clear();
                 report.ReportPath = Application.StartupPath + @"\Reports\Report1.rdlc";
-
-                cn.Open();
-                da.SelectCommand = new SqlCommand("select c.id,c.pdes,c.type,c.Date,c.Billno,c.cname,c.pcode,p.pname,c.price,c.qty,c.Total from tblSale as c inner join tblProduct as p on c.pcode = p.pcode where Billno like '" + fps.Billno.Text + "' order by id", cn);
-                da.Fill(ds.Tables["tblSale"]);
-
-                da1.SelectCommand = new SqlCommand("select * from tblCustomer where cname like '" + fps.cname.Text + "'", cn);
-                da1.Fill(ds1.Tables["tblCustomer"]);
-                cn.Close();
-
-
-
-                ReportDataSource rds = new ReportDataSource("DataSet1", ds.Tables["tblSale"]);
-                report.DataSources.Add(rds);
-
-
-                ReportDataSource rds1 = new ReportDataSource("DataSet2", ds1.Tables["tblCustomer"]);
-                report.DataSources.Add(rds1);
-
-                ReportParameter type = new ReportParameter("type", "DUPLICATE");
-                report.SetParameters(type);
-
-
+                report.DataSources.Add(new ReportDataSource("DataSet1", GetInvoiceLines("tblSale")));
+                report.DataSources.Add(new ReportDataSource("DataSet2", GetCustomer()));
+                report.SetParameters(new ReportParameter("type", "DUPLICATE"));
                 PrintToPrinter(report);
-
-
-
-                /**
-              LocalReport report = new LocalReport();
-                string path = Application.StartupPath + @"\Reports\Report1.rdlc";
-                report.ReportPath = path;
-                report.DataSources.Add(new ReportDataSource("DataSet1", ds.Tables["dtSold"]));
-                ReportParameter InvoiceNo = new ReportParameter("InvoiceNo", "INVOICE NO : " + fpos.txtInvoiceNo.Text);
-                ReportParameter ptotal = new ReportParameter("ptotal", fpos.txttotal.Text);
-                ReportParameter pCash = new ReportParameter("pcash", pcash.ToString("#,##0.00"));
-                ReportParameter pChange = new ReportParameter("pchange", pchange);
-                report.SetParameters(InvoiceNo);
-                report.SetParameters(ptotal);
-                report.SetParameters(pCash);
-                report.SetParameters(pChange);
-               // report.font = new System.Drawing.Font("Arial Rounded MT Bold", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-
-
-                PrintToPrinter(report);
-                
-                //  reportViewer1.LocalReport.SubreportProcessing += new SubreportProcessingEventHandler(Token);
-    **/
-
-
-
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.InnerException.Message);
-                cn.Close();
+                MessageBox.Show(ex.Message);
             }
         }
+
+        // ---- Purchase invoice (SaleInvoice.rdlc) ----
 
         public void loadReportPurchase()
         {
             try
             {
-                OilShopDataSet1 ds = new OilShopDataSet1();
-
-                OilShopDataSet1 ds1 = new OilShopDataSet1();
-                SqlDataAdapter da = new SqlDataAdapter();
-                SqlDataAdapter da1 = new SqlDataAdapter();
                 this.reportViewer1.LocalReport.DataSources.Clear();
                 this.reportViewer1.LocalReport.ReportPath = Application.StartupPath + @"\Reports\SaleInvoice.rdlc";
-
-                cn.Open();
-                da.SelectCommand = new SqlCommand("select c.id,c.pdes,c.type,c.Date,c.Billno,c.cname,c.pcode,p.pname,c.price,c.qty,c.Total from tblPurchase as c inner join tblProduct as p on c.pcode = p.pcode where Billno like '" + fps.Billno.Text + "' order by id", cn);
-                da.Fill(ds.Tables["tblPurchase"]);
-
-                da1.SelectCommand = new SqlCommand("select * from tblCustomer where cname like '" + fps.cname.Text + "'", cn);
-                da1.Fill(ds1.Tables["tblCustomer"]);
-                cn.Close();
-
-
-
-                ReportDataSource rds = new ReportDataSource("DataSet1", ds.Tables["tblPurchase"]);
-                reportViewer1.LocalReport.DataSources.Add(rds);
-
-
-                ReportDataSource rds1 = new ReportDataSource("DataSet2", ds1.Tables["tblCustomer"]);
-                reportViewer1.LocalReport.DataSources.Add(rds1);
-
-                reportViewer1.SetDisplayMode(Microsoft.Reporting.WinForms.DisplayMode.Normal);
-
-
-
-                /**
-              LocalReport report = new LocalReport();
-                string path = Application.StartupPath + @"\Reports\Report1.rdlc";
-                report.ReportPath = path;
-                report.DataSources.Add(new ReportDataSource("DataSet1", ds.Tables["dtSold"]));
-                ReportParameter InvoiceNo = new ReportParameter("InvoiceNo", "INVOICE NO : " + fpos.txtInvoiceNo.Text);
-                ReportParameter ptotal = new ReportParameter("ptotal", fpos.txttotal.Text);
-                ReportParameter pCash = new ReportParameter("pcash", pcash.ToString("#,##0.00"));
-                ReportParameter pChange = new ReportParameter("pchange", pchange);
-                report.SetParameters(InvoiceNo);
-                report.SetParameters(ptotal);
-                report.SetParameters(pCash);
-                report.SetParameters(pChange);
-               // report.font = new System.Drawing.Font("Arial Rounded MT Bold", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-
-
-                PrintToPrinter(report);
-                
-                //  reportViewer1.LocalReport.SubreportProcessing += new SubreportProcessingEventHandler(Token);
-    **/
-
-
-
+                this.reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("DataSet1", GetInvoiceLines("tblPurchase")));
+                this.reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("DataSet2", GetCustomer()));
+                this.reportViewer1.LocalReport.SetParameters(new ReportParameter("typee", "ORIGINAL"));
+                this.reportViewer1.SetDisplayMode(Microsoft.Reporting.WinForms.DisplayMode.Normal);
             }
             catch (Exception ex)
             {
                 cn.Close();
                 MessageBox.Show(ex.Message);
-
             }
         }
 
@@ -311,138 +148,40 @@ namespace OilShop
         {
             try
             {
-                OilShopDataSet1 ds = new OilShopDataSet1();
-
-                OilShopDataSet1 ds1 = new OilShopDataSet1();
-                SqlDataAdapter da = new SqlDataAdapter();
-                SqlDataAdapter da1 = new SqlDataAdapter();
-
                 LocalReport report = new LocalReport();
                 report.DataSources.Clear();
                 report.ReportPath = Application.StartupPath + @"\Reports\SaleInvoice.rdlc";
-
-                cn.Open();
-                da.SelectCommand = new SqlCommand("select c.id,c.pdes,c.type,c.Date,c.Billno,c.cname,c.pcode,p.pname,c.price,c.qty,c.Total from tblPurchase as c inner join tblProduct as p on c.pcode = p.pcode where Billno like '" + fps.Billno.Text + "' order by id", cn);
-                da.Fill(ds.Tables["tblPurchase"]);
-
-                da1.SelectCommand = new SqlCommand("select * from tblCustomer where cname like '" + fps.cname.Text + "'", cn);
-                da1.Fill(ds1.Tables["tblCustomer"]);
-                cn.Close();
-
-
-
-                ReportDataSource rds = new ReportDataSource("DataSet1", ds.Tables["tblPurchase"]);
-                report.DataSources.Add(rds);
-
-
-                ReportDataSource rds1 = new ReportDataSource("DataSet2", ds1.Tables["tblCustomer"]);
-                report.DataSources.Add(rds1);
-
-                ReportParameter typee = new ReportParameter("typee", "ORIGINAL");
-                report.SetParameters(typee);
-
-
+                report.DataSources.Add(new ReportDataSource("DataSet1", GetInvoiceLines("tblPurchase")));
+                report.DataSources.Add(new ReportDataSource("DataSet2", GetCustomer()));
+                report.SetParameters(new ReportParameter("typee", "ORIGINAL"));
                 PrintToPrinter(report);
-
-                /**
-              LocalReport report = new LocalReport();
-                string path = Application.StartupPath + @"\Reports\Report1.rdlc";
-                report.ReportPath = path;
-                report.DataSources.Add(new ReportDataSource("DataSet1", ds.Tables["dtSold"]));
-                ReportParameter InvoiceNo = new ReportParameter("InvoiceNo", "INVOICE NO : " + fpos.txtInvoiceNo.Text);
-                ReportParameter ptotal = new ReportParameter("ptotal", fpos.txttotal.Text);
-                ReportParameter pCash = new ReportParameter("pcash", pcash.ToString("#,##0.00"));
-                ReportParameter pChange = new ReportParameter("pchange", pchange);
-                report.SetParameters(InvoiceNo);
-                report.SetParameters(ptotal);
-                report.SetParameters(pCash);
-                report.SetParameters(pChange);
-               // report.font = new System.Drawing.Font("Arial Rounded MT Bold", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-
-
-                PrintToPrinter(report);
-                
-                //  reportViewer1.LocalReport.SubreportProcessing += new SubreportProcessingEventHandler(Token);
-    **/
-
-
-
             }
             catch (Exception ex)
             {
                 cn.Close();
                 MessageBox.Show(ex.Message);
-
             }
         }
+
         public void loadReportPurchaseDirectD()
         {
             try
             {
-                OilShopDataSet1 ds = new OilShopDataSet1();
-
-                OilShopDataSet1 ds1 = new OilShopDataSet1();
-                SqlDataAdapter da = new SqlDataAdapter();
-                SqlDataAdapter da1 = new SqlDataAdapter();
-
                 LocalReport report = new LocalReport();
                 report.DataSources.Clear();
                 report.ReportPath = Application.StartupPath + @"\Reports\SaleInvoice.rdlc";
-
-                cn.Open();
-                da.SelectCommand = new SqlCommand("select c.id,c.pdes,c.type,c.Date,c.Billno,c.cname,c.pcode,p.pname,c.price,c.qty,c.Total from tblPurchase as c inner join tblProduct as p on c.pcode = p.pcode where Billno like '" + fps.Billno.Text + "' order by id", cn);
-                da.Fill(ds.Tables["tblPurchase"]);
-
-                da1.SelectCommand = new SqlCommand("select * from tblCustomer where cname like '" + fps.cname.Text + "'", cn);
-                da1.Fill(ds1.Tables["tblCustomer"]);
-                cn.Close();
-
-
-
-                ReportDataSource rds = new ReportDataSource("DataSet1", ds.Tables["tblPurchase"]);
-                report.DataSources.Add(rds);
-
-
-                ReportDataSource rds1 = new ReportDataSource("DataSet2", ds1.Tables["tblCustomer"]);
-                report.DataSources.Add(rds1);
-
-                ReportParameter typee = new ReportParameter("typee", "DUPLICATE");
-                report.SetParameters(typee);
-
-
+                report.DataSources.Add(new ReportDataSource("DataSet1", GetInvoiceLines("tblPurchase")));
+                report.DataSources.Add(new ReportDataSource("DataSet2", GetCustomer()));
+                report.SetParameters(new ReportParameter("typee", "DUPLICATE"));
                 PrintToPrinter(report);
-
-                /**
-              LocalReport report = new LocalReport();
-                string path = Application.StartupPath + @"\Reports\Report1.rdlc";
-                report.ReportPath = path;
-                report.DataSources.Add(new ReportDataSource("DataSet1", ds.Tables["dtSold"]));
-                ReportParameter InvoiceNo = new ReportParameter("InvoiceNo", "INVOICE NO : " + fpos.txtInvoiceNo.Text);
-                ReportParameter ptotal = new ReportParameter("ptotal", fpos.txttotal.Text);
-                ReportParameter pCash = new ReportParameter("pcash", pcash.ToString("#,##0.00"));
-                ReportParameter pChange = new ReportParameter("pchange", pchange);
-                report.SetParameters(InvoiceNo);
-                report.SetParameters(ptotal);
-                report.SetParameters(pCash);
-                report.SetParameters(pChange);
-               // report.font = new System.Drawing.Font("Arial Rounded MT Bold", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-
-
-                PrintToPrinter(report);
-                
-                //  reportViewer1.LocalReport.SubreportProcessing += new SubreportProcessingEventHandler(Token);
-    **/
-
-
-
             }
             catch (Exception ex)
             {
                 cn.Close();
                 MessageBox.Show(ex.Message);
-
             }
         }
+
         private void reportViewer1_Load(object sender, EventArgs e)
         {
 

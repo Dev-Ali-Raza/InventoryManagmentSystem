@@ -101,6 +101,7 @@
             this.label4.Size = new System.Drawing.Size(38, 17);
             this.label4.TabIndex = 18;
             this.label4.Text = "TYPE";
+            this.label4.Visible = false;
             // 
             // label3
             // 
@@ -130,6 +131,7 @@
             this.ptype.Name = "ptype";
             this.ptype.Size = new System.Drawing.Size(267, 25);
             this.ptype.TabIndex = 23;
+            this.ptype.Visible = false;
             this.ptype.KeyDown += new System.Windows.Forms.KeyEventHandler(this.ptype_KeyDown);
             // 
             // d
@@ -144,6 +146,7 @@
             this.d.TabIndex = 25;
             this.d.Text = "D";
             this.d.UseVisualStyleBackColor = false;
+            this.d.Visible = false;
             this.d.Click += new System.EventHandler(this.d_Click);
             // 
             // s
@@ -158,6 +161,7 @@
             this.s.TabIndex = 24;
             this.s.Text = "S";
             this.s.UseVisualStyleBackColor = false;
+            this.s.Visible = false;
             this.s.Click += new System.EventHandler(this.s_Click);
             // 
             // btnClear
@@ -327,6 +331,9 @@
             this.pcode.Name = "pcode";
             this.pcode.Size = new System.Drawing.Size(267, 25);
             this.pcode.TabIndex = 1;
+            this.pcode.ReadOnly = true;
+            this.pcode.TabStop = false;
+            this.pcode.BackColor = System.Drawing.Color.WhiteSmoke;
             this.pcode.KeyDown += new System.Windows.Forms.KeyEventHandler(this.pcode_KeyDown);
             // 
             // pname

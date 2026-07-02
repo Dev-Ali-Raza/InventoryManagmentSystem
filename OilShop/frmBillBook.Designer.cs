@@ -87,6 +87,19 @@
             this.label14 = new System.Windows.Forms.Label();
             this.date1 = new System.Windows.Forms.DateTimePicker();
             this.txtSearch = new MetroFramework.Controls.MetroTextBox();
+            this.hband = new System.Windows.Forms.TextBox();
+            this.lblWazanHdr = new System.Windows.Forms.Label();
+            this.lblwBand = new System.Windows.Forms.Label();
+            this.lblwBill = new System.Windows.Forms.Label();
+            this.lblwBakaya = new System.Windows.Forms.Label();
+            this.lblwMatti = new System.Windows.Forms.Label();
+            this.lblwBardana = new System.Windows.Forms.Label();
+            this.btnWazanSave = new System.Windows.Forms.Button();
+            this.hbill = new System.Windows.Forms.TextBox();
+            this.hbakaya = new System.Windows.Forms.TextBox();
+            this.hmatti = new System.Windows.Forms.TextBox();
+            this.hbardana = new System.Windows.Forms.TextBox();
+            this.hremarks = new System.Windows.Forms.TextBox();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ledger)).BeginInit();
@@ -140,6 +153,7 @@
             this.sale.TabStop = true;
             this.sale.Text = "SALE";
             this.sale.UseVisualStyleBackColor = true;
+            this.sale.Visible = false;
             this.sale.CheckedChanged += new System.EventHandler(this.sale_CheckedChanged);
             // 
             // purchase
@@ -152,6 +166,7 @@
             this.purchase.TabIndex = 9;
             this.purchase.Text = "PURCHASE";
             this.purchase.UseVisualStyleBackColor = true;
+            this.purchase.Visible = false;
             this.purchase.CheckedChanged += new System.EventHandler(this.purchase_CheckedChanged);
             // 
             // label7
@@ -218,7 +233,7 @@
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(49, 17);
             this.label8.TabIndex = 42;
-            this.label8.Text = "DETAIL";
+            this.label8.Text = "BUILTY NO";
             // 
             // despr
             // 
@@ -268,7 +283,7 @@
             this.ledger.RowHeadersVisible = false;
             this.ledger.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.AutoSizeToAllHeaders;
             this.ledger.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.ledger.Size = new System.Drawing.Size(1021, 492);
+            this.ledger.Size = new System.Drawing.Size(740, 492);
             this.ledger.TabIndex = 44;
             this.ledger.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             this.ledger.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellValueChanged);
@@ -299,6 +314,7 @@
             this.des.HeaderText = "DESCRIPTION";
             this.des.Name = "des";
             this.des.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.des.Visible = false;
             // 
             // price
             // 
@@ -319,7 +335,7 @@
             // qty
             // 
             this.qty.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
-            this.qty.HeaderText = "K.G";
+            this.qty.HeaderText = "Weight";
             this.qty.Name = "qty";
             this.qty.Width = 51;
             // 
@@ -731,13 +747,13 @@
             // label14
             // 
             this.label14.AutoSize = true;
-            this.label14.Font = new System.Drawing.Font("Segoe UI Semibold", 20F, System.Drawing.FontStyle.Bold);
+            this.label14.Font = new System.Drawing.Font("Segoe UI Semibold", 13F, System.Drawing.FontStyle.Bold);
             this.label14.ForeColor = System.Drawing.Color.Black;
-            this.label14.Location = new System.Drawing.Point(1078, 33);
+            this.label14.Location = new System.Drawing.Point(1035, 42);
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(256, 37);
             this.label14.TabIndex = 78;
-            this.label14.Text = "Faisal Javed Traders";
+            this.label14.Text = "Huzaifa Old Scrap Dealer";
             // 
             // date1
             // 
@@ -785,14 +801,155 @@
             this.txtSearch.WaterMarkColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(109)))), ((int)(((byte)(109)))));
             this.txtSearch.WaterMarkFont = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Pixel);
             this.txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged);
-            // 
+            //
+            // lblWazanHdr
+            //
+            this.lblWazanHdr.AutoSize = true;
+            this.lblWazanHdr.Font = new System.Drawing.Font("Segoe UI Semibold", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblWazanHdr.ForeColor = System.Drawing.Color.DarkRed;
+            this.lblWazanHdr.Location = new System.Drawing.Point(1065, 168);
+            this.lblWazanHdr.Name = "lblWazanHdr";
+            this.lblWazanHdr.Size = new System.Drawing.Size(120, 20);
+            this.lblWazanHdr.TabIndex = 90;
+            this.lblWazanHdr.Text = "WAZAN DETAIL";
+            //
+            // lblwBand
+            //
+            this.lblwBand.AutoSize = true;
+            this.lblwBand.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblwBand.ForeColor = System.Drawing.Color.Black;
+            this.lblwBand.Location = new System.Drawing.Point(1065, 193);
+            this.lblwBand.Name = "lblwBand";
+            this.lblwBand.Size = new System.Drawing.Size(130, 17);
+            this.lblwBand.TabIndex = 91;
+            this.lblwBand.Text = "Band Wazan Wasul";
+            //
+            // hband
+            //
+            this.hband.Location = new System.Drawing.Point(1065, 211);
+            this.hband.Name = "hband";
+            this.hband.Size = new System.Drawing.Size(230, 25);
+            this.hband.TabIndex = 81;
+            this.hband.TextChanged += new System.EventHandler(this.hwazan_ComputeBakaya);
+            //
+            // lblwBill
+            //
+            this.lblwBill.AutoSize = true;
+            this.lblwBill.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblwBill.ForeColor = System.Drawing.Color.Black;
+            this.lblwBill.Location = new System.Drawing.Point(1065, 243);
+            this.lblwBill.Name = "lblwBill";
+            this.lblwBill.Size = new System.Drawing.Size(120, 17);
+            this.lblwBill.TabIndex = 92;
+            this.lblwBill.Text = "Bill Wazan Wasul";
+            //
+            // hbill
+            //
+            this.hbill.Location = new System.Drawing.Point(1065, 261);
+            this.hbill.Name = "hbill";
+            this.hbill.Size = new System.Drawing.Size(230, 25);
+            this.hbill.TabIndex = 82;
+            this.hbill.TextChanged += new System.EventHandler(this.hwazan_ComputeBakaya);
+            //
+            // lblwBakaya
+            //
+            this.lblwBakaya.AutoSize = true;
+            this.lblwBakaya.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblwBakaya.ForeColor = System.Drawing.Color.Black;
+            this.lblwBakaya.Location = new System.Drawing.Point(1065, 293);
+            this.lblwBakaya.Name = "lblwBakaya";
+            this.lblwBakaya.Size = new System.Drawing.Size(58, 17);
+            this.lblwBakaya.TabIndex = 93;
+            this.lblwBakaya.Text = "Bakaya";
+            //
+            // hbakaya
+            //
+            this.hbakaya.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.hbakaya.Location = new System.Drawing.Point(1065, 311);
+            this.hbakaya.Name = "hbakaya";
+            this.hbakaya.ReadOnly = true;
+            this.hbakaya.Size = new System.Drawing.Size(230, 25);
+            this.hbakaya.TabIndex = 87;
+            this.hbakaya.TabStop = false;
+            //
+            // lblwMatti
+            //
+            this.lblwMatti.AutoSize = true;
+            this.lblwMatti.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblwMatti.ForeColor = System.Drawing.Color.Black;
+            this.lblwMatti.Location = new System.Drawing.Point(1065, 343);
+            this.lblwMatti.Name = "lblwMatti";
+            this.lblwMatti.Size = new System.Drawing.Size(43, 17);
+            this.lblwMatti.TabIndex = 94;
+            this.lblwMatti.Text = "Matti";
+            //
+            // hmatti
+            //
+            this.hmatti.Location = new System.Drawing.Point(1065, 361);
+            this.hmatti.Name = "hmatti";
+            this.hmatti.Size = new System.Drawing.Size(230, 25);
+            this.hmatti.TabIndex = 84;
+            //
+            // lblwBardana
+            //
+            this.lblwBardana.AutoSize = true;
+            this.lblwBardana.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblwBardana.ForeColor = System.Drawing.Color.Black;
+            this.lblwBardana.Location = new System.Drawing.Point(1065, 393);
+            this.lblwBardana.Name = "lblwBardana";
+            this.lblwBardana.Size = new System.Drawing.Size(64, 17);
+            this.lblwBardana.TabIndex = 95;
+            this.lblwBardana.Text = "Bardana";
+            //
+            // hbardana
+            //
+            this.hbardana.Location = new System.Drawing.Point(1065, 411);
+            this.hbardana.Name = "hbardana";
+            this.hbardana.Size = new System.Drawing.Size(230, 25);
+            this.hbardana.TabIndex = 85;
+            //
+            // btnWazanSave
+            //
+            this.btnWazanSave.BackColor = System.Drawing.Color.DarkRed;
+            this.btnWazanSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnWazanSave.Font = new System.Drawing.Font("Segoe UI Semibold", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnWazanSave.ForeColor = System.Drawing.Color.White;
+            this.btnWazanSave.Location = new System.Drawing.Point(1065, 448);
+            this.btnWazanSave.Name = "btnWazanSave";
+            this.btnWazanSave.Size = new System.Drawing.Size(230, 36);
+            this.btnWazanSave.TabIndex = 88;
+            this.btnWazanSave.Text = "SAVE WAZAN DETAIL";
+            this.btnWazanSave.UseVisualStyleBackColor = false;
+            this.btnWazanSave.Click += new System.EventHandler(this.btnWazanSave_Click);
+            //
+            // hremarks
+            //
+            this.hremarks.Location = new System.Drawing.Point(288, 160);
+            this.hremarks.Name = "hremarks";
+            this.hremarks.Size = new System.Drawing.Size(20, 25);
+            this.hremarks.TabIndex = 86;
+            this.hremarks.Visible = false;
+            //
             // frmBillBook
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 17F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(1358, 664);
             this.ControlBox = false;
+            this.Controls.Add(this.lblWazanHdr);
+            this.Controls.Add(this.lblwBand);
+            this.Controls.Add(this.lblwBill);
+            this.Controls.Add(this.lblwBakaya);
+            this.Controls.Add(this.lblwMatti);
+            this.Controls.Add(this.lblwBardana);
+            this.Controls.Add(this.btnWazanSave);
+            this.Controls.Add(this.hband);
+            this.Controls.Add(this.hbill);
+            this.Controls.Add(this.hbakaya);
+            this.Controls.Add(this.hmatti);
+            this.Controls.Add(this.hbardana);
+            this.Controls.Add(this.hremarks);
             this.Controls.Add(this.txtSearch);
             this.Controls.Add(this.label14);
             this.Controls.Add(this.label13);
@@ -855,11 +1012,24 @@
 
         #endregion
 
+        private System.Windows.Forms.Label lblWazanHdr;
+        private System.Windows.Forms.Label lblwBand;
+        private System.Windows.Forms.Label lblwBill;
+        private System.Windows.Forms.Label lblwBakaya;
+        private System.Windows.Forms.Label lblwMatti;
+        private System.Windows.Forms.Label lblwBardana;
+        private System.Windows.Forms.Button btnWazanSave;
+        public System.Windows.Forms.TextBox hband;
+        public System.Windows.Forms.TextBox hbill;
+        public System.Windows.Forms.TextBox hbakaya;
+        public System.Windows.Forms.TextBox hmatti;
+        public System.Windows.Forms.TextBox hbardana;
+        public System.Windows.Forms.TextBox hremarks;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.PictureBox pictureBox3;
-        private System.Windows.Forms.RadioButton sale;
-        private System.Windows.Forms.RadioButton purchase;
+        public System.Windows.Forms.RadioButton sale;
+        public System.Windows.Forms.RadioButton purchase;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label label4;

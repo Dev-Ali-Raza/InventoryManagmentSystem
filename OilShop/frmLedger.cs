@@ -284,8 +284,9 @@ namespace OilShop
         }
         private void frmLedger_Load(object sender, EventArgs e)
         {
-            date1.Focus();
             getcustomer();
+            date1.Value = DateTime.Now.AddDays(1);   // DATE FROM (top box) defaults to tomorrow
+            date1.Focus();
         }
 
         public void displayLedger()

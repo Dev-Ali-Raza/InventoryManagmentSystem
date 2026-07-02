@@ -32,7 +32,8 @@
             this.btnCustomer = new System.Windows.Forms.Button();
             this.btnProduct = new System.Windows.Forms.Button();
             this.btnCashbook = new System.Windows.Forms.Button();
-            this.btnBillBook = new System.Windows.Forms.Button();
+            this.btnSale = new System.Windows.Forms.Button();
+            this.btnPurchase = new System.Windows.Forms.Button();
             this.btnledger = new System.Windows.Forms.Button();
             this.btnReport = new System.Windows.Forms.Button();
             this.textBox1 = new System.Windows.Forms.TextBox();
@@ -84,19 +85,33 @@
             this.btnCashbook.UseVisualStyleBackColor = false;
             this.btnCashbook.Click += new System.EventHandler(this.btnCashbook_Click);
             // 
-            // btnBillBook
-            // 
-            this.btnBillBook.BackColor = System.Drawing.Color.DarkRed;
-            this.btnBillBook.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnBillBook.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnBillBook.ForeColor = System.Drawing.Color.White;
-            this.btnBillBook.Location = new System.Drawing.Point(85, 426);
-            this.btnBillBook.Name = "btnBillBook";
-            this.btnBillBook.Size = new System.Drawing.Size(1172, 52);
-            this.btnBillBook.TabIndex = 3;
-            this.btnBillBook.Text = "BILL BOOK";
-            this.btnBillBook.UseVisualStyleBackColor = false;
-            this.btnBillBook.Click += new System.EventHandler(this.btnBillBook_Click);
+            // btnSale
+            //
+            this.btnSale.BackColor = System.Drawing.Color.DarkRed;
+            this.btnSale.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSale.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSale.ForeColor = System.Drawing.Color.White;
+            this.btnSale.Location = new System.Drawing.Point(85, 484);
+            this.btnSale.Name = "btnSale";
+            this.btnSale.Size = new System.Drawing.Size(1172, 52);
+            this.btnSale.TabIndex = 3;
+            this.btnSale.Text = "SALE";
+            this.btnSale.UseVisualStyleBackColor = false;
+            this.btnSale.Click += new System.EventHandler(this.btnSale_Click);
+            //
+            // btnPurchase
+            //
+            this.btnPurchase.BackColor = System.Drawing.Color.DarkRed;
+            this.btnPurchase.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPurchase.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPurchase.ForeColor = System.Drawing.Color.White;
+            this.btnPurchase.Location = new System.Drawing.Point(85, 426);
+            this.btnPurchase.Name = "btnPurchase";
+            this.btnPurchase.Size = new System.Drawing.Size(1172, 52);
+            this.btnPurchase.TabIndex = 10;
+            this.btnPurchase.Text = "PURCHASE";
+            this.btnPurchase.UseVisualStyleBackColor = false;
+            this.btnPurchase.Click += new System.EventHandler(this.btnPurchase_Click);
             // 
             // btnledger
             // 
@@ -161,6 +176,7 @@
             this.btnsodabook.TabIndex = 8;
             this.btnsodabook.Text = "SODA BOOK";
             this.btnsodabook.UseVisualStyleBackColor = false;
+            this.btnsodabook.Visible = false;
             this.btnsodabook.Click += new System.EventHandler(this.btnsodabook_Click);
             // 
             // label1
@@ -173,7 +189,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(331, 47);
             this.label1.TabIndex = 9;
-            this.label1.Text = "Faisal Javed Traders";
+            this.label1.Text = "Huzaifa Old Scrap Dealer";
             // 
             // frmDisplay
             // 
@@ -188,7 +204,8 @@
             this.Controls.Add(this.textBox1);
             this.Controls.Add(this.btnReport);
             this.Controls.Add(this.btnledger);
-            this.Controls.Add(this.btnBillBook);
+            this.Controls.Add(this.btnPurchase);
+            this.Controls.Add(this.btnSale);
             this.Controls.Add(this.btnCashbook);
             this.Controls.Add(this.btnProduct);
             this.Controls.Add(this.btnCustomer);
@@ -212,7 +229,8 @@
         public System.Windows.Forms.Button btnCustomer;
         public System.Windows.Forms.Button btnProduct;
         public System.Windows.Forms.Button btnCashbook;
-        public System.Windows.Forms.Button btnBillBook;
+        public System.Windows.Forms.Button btnSale;
+        public System.Windows.Forms.Button btnPurchase;
         public System.Windows.Forms.Button btnReport;
         private System.Windows.Forms.PictureBox pictureBox1;
         public System.Windows.Forms.Button btnsodabook;
