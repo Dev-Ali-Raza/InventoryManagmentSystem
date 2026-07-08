@@ -42,6 +42,8 @@ namespace OilShop
 
         private void BillPrintInvoice_Load(object sender, EventArgs e)
         {
+            // Fit the whole invoice in the preview (was 100% => top got cut off / needed scrolling)
+            this.reportViewer1.ZoomMode = Microsoft.Reporting.WinForms.ZoomMode.FullPage;
             this.reportViewer1.RefreshReport();
         }
 

@@ -153,6 +153,7 @@
             this.textBox1.Size = new System.Drawing.Size(237, 50);
             this.textBox1.TabIndex = 6;
             this.textBox1.Text = "GM TRADERS";
+            this.textBox1.Visible = false;
             // 
             // pictureBox1
             // 
@@ -190,6 +191,7 @@
             this.label1.Size = new System.Drawing.Size(331, 47);
             this.label1.TabIndex = 9;
             this.label1.Text = "Huzaifa Old Scrap Dealer";
+            this.label1.Visible = false;
             // 
             // frmDisplay
             // 

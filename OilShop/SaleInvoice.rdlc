@@ -93,85 +93,84 @@
         <Top>0.76in</Top><Left>4.9in</Left><Height>0.28in</Height><Width>3in</Width>
         <Style><Border><Style>None</Style></Border><PaddingRight>2pt</PaddingRight></Style>
       </Textbox>
-      <Textbox Name="headerBox">
-        <CanGrow>false</CanGrow>
-        <Paragraphs><Paragraph><TextRuns><TextRun><Value></Value><Style /></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
-        <rd:DefaultName>headerBox</rd:DefaultName>
-        <Top>1.1in</Top><Left>0in</Left><Height>0.86in</Height><Width>7.9in</Width>
-        <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border></Style>
-      </Textbox>
-      <Textbox Name="lblBillNo">
+      <Rectangle Name="headerBox">
+        <ReportItems>
+<Textbox Name="lblBillNo">
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>Bill No :</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
         <rd:DefaultName>lblBillNo</rd:DefaultName>
-        <Top>1.15in</Top><Left>0in</Left><Height>0.24in</Height><Width>0.9in</Width>
+        <Top>0.05in</Top><Left>0in</Left><Height>0.24in</Height><Width>0.9in</Width>
         <Style><Border><Style>None</Style></Border><PaddingLeft>4pt</PaddingLeft></Style>
       </Textbox>
       <Textbox Name="valBillNo">
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!Billno.Value, "DataSet1")</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
         <rd:DefaultName>valBillNo</rd:DefaultName>
-        <Top>1.15in</Top><Left>0.9in</Left><Height>0.24in</Height><Width>1.4in</Width>
+        <Top>0.05in</Top><Left>0.9in</Left><Height>0.24in</Height><Width>1.4in</Width>
         <Style><Border><Style>None</Style></Border><PaddingLeft>2pt</PaddingLeft></Style>
       </Textbox>
       <Textbox Name="lblBuilty">
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>Builty No :</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
         <rd:DefaultName>lblBuilty</rd:DefaultName>
-        <Top>1.15in</Top><Left>2.5in</Left><Height>0.24in</Height><Width>1in</Width>
+        <Top>0.05in</Top><Left>2.5in</Left><Height>0.24in</Height><Width>1in</Width>
         <Style><Border><Style>None</Style></Border><PaddingLeft>2pt</PaddingLeft></Style>
       </Textbox>
       <Textbox Name="valBuilty">
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!despr.Value, "DataSet1")</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
         <rd:DefaultName>valBuilty</rd:DefaultName>
-        <Top>1.15in</Top><Left>3.5in</Left><Height>0.24in</Height><Width>1.5in</Width>
+        <Top>0.05in</Top><Left>3.5in</Left><Height>0.24in</Height><Width>1.5in</Width>
         <Style><Border><Style>None</Style></Border><PaddingLeft>2pt</PaddingLeft></Style>
       </Textbox>
       <Textbox Name="lblMobile">
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>Mobile :</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
         <rd:DefaultName>lblMobile</rd:DefaultName>
-        <Top>1.15in</Top><Left>5.2in</Left><Height>0.24in</Height><Width>0.8in</Width>
+        <Top>0.05in</Top><Left>5.2in</Left><Height>0.24in</Height><Width>0.8in</Width>
         <Style><Border><Style>None</Style></Border><PaddingLeft>2pt</PaddingLeft></Style>
       </Textbox>
       <Textbox Name="valMobile">
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!cphone.Value, "DataSet2")</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
         <rd:DefaultName>valMobile</rd:DefaultName>
-        <Top>1.15in</Top><Left>6in</Left><Height>0.24in</Height><Width>1.8in</Width>
+        <Top>0.05in</Top><Left>6in</Left><Height>0.24in</Height><Width>1.8in</Width>
         <Style><Border><Style>None</Style></Border><PaddingLeft>2pt</PaddingLeft></Style>
       </Textbox>
       <Textbox Name="lblDate">
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>Date :</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
         <rd:DefaultName>lblDate</rd:DefaultName>
-        <Top>1.43in</Top><Left>0in</Left><Height>0.24in</Height><Width>0.9in</Width>
+        <Top>0.33in</Top><Left>0in</Left><Height>0.24in</Height><Width>0.9in</Width>
         <Style><Border><Style>None</Style></Border><PaddingLeft>4pt</PaddingLeft></Style>
       </Textbox>
       <Textbox Name="valDate">
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Format(CDate(First(Fields!Date.Value, "DataSet1")), "dd-MM-yyyy")</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
         <rd:DefaultName>valDate</rd:DefaultName>
-        <Top>1.43in</Top><Left>0.9in</Left><Height>0.24in</Height><Width>1.6in</Width>
+        <Top>0.33in</Top><Left>0.9in</Left><Height>0.24in</Height><Width>1.6in</Width>
         <Style><Border><Style>None</Style></Border><PaddingLeft>2pt</PaddingLeft></Style>
       </Textbox>
       <Textbox Name="lblLocation">
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>Location :</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
         <rd:DefaultName>lblLocation</rd:DefaultName>
-        <Top>1.43in</Top><Left>2.5in</Left><Height>0.24in</Height><Width>1in</Width>
+        <Top>0.33in</Top><Left>2.5in</Left><Height>0.24in</Height><Width>1in</Width>
         <Style><Border><Style>None</Style></Border><PaddingLeft>2pt</PaddingLeft></Style>
       </Textbox>
       <Textbox Name="valLocation">
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!carea.Value, "DataSet2")</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
         <rd:DefaultName>valLocation</rd:DefaultName>
-        <Top>1.43in</Top><Left>3.5in</Left><Height>0.24in</Height><Width>2in</Width>
+        <Top>0.33in</Top><Left>3.5in</Left><Height>0.24in</Height><Width>2in</Width>
         <Style><Border><Style>None</Style></Border><PaddingLeft>2pt</PaddingLeft></Style>
       </Textbox>
       <Textbox Name="lblName">
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>Name :</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
         <rd:DefaultName>lblName</rd:DefaultName>
-        <Top>1.69in</Top><Left>0in</Left><Height>0.24in</Height><Width>0.9in</Width>
+        <Top>0.59in</Top><Left>0in</Left><Height>0.24in</Height><Width>0.9in</Width>
         <Style><Border><Style>None</Style></Border><PaddingLeft>4pt</PaddingLeft></Style>
       </Textbox>
       <Textbox Name="valName">
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!cname.Value, "DataSet1")</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
         <rd:DefaultName>valName</rd:DefaultName>
-        <Top>1.69in</Top><Left>0.9in</Left><Height>0.24in</Height><Width>5in</Width>
+        <Top>0.59in</Top><Left>0.9in</Left><Height>0.24in</Height><Width>5in</Width>
         <Style><Border><Style>None</Style></Border><PaddingLeft>2pt</PaddingLeft></Style>
       </Textbox>
+        </ReportItems>
+        <Top>1.1in</Top><Left>0in</Left><Height>0.86in</Height><Width>7.9in</Width>
+        <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border></Style>
+      </Rectangle>
       <Tablix Name="Tablix1">
         <TablixBody>
           <TablixColumns>
@@ -233,73 +232,72 @@
         <Width>7.9in</Width>
         <Style><Border><Style>None</Style></Border></Style>
       </Tablix>
-      <Textbox Name="wazanBox">
-        <CanGrow>false</CanGrow>
-        <Paragraphs><Paragraph><TextRuns><TextRun><Value></Value><Style /></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
-        <rd:DefaultName>wazanBox</rd:DefaultName>
-        <Top>3.24in</Top><Left>0in</Left><Height>1.06in</Height><Width>3.6in</Width>
-        <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border></Style>
-      </Textbox>
-      <Textbox Name="lblBand">
+      <Rectangle Name="wazanBox">
+        <ReportItems>
+<Textbox Name="lblBand">
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>Band Wazan Wasul :</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
         <rd:DefaultName>lblBand</rd:DefaultName>
-        <Top>3.28in</Top><Left>0in</Left><Height>0.2in</Height><Width>1.8in</Width>
+        <Top>0.04in</Top><Left>0in</Left><Height>0.2in</Height><Width>1.8in</Width>
         <Style><Border><Style>None</Style></Border><PaddingLeft>4pt</PaddingLeft></Style>
       </Textbox>
       <Textbox Name="valBand">
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!bandwazan.Value, "DataSet1")</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
         <rd:DefaultName>valBand</rd:DefaultName>
-        <Top>3.28in</Top><Left>1.8in</Left><Height>0.2in</Height><Width>1.7in</Width>
+        <Top>0.04in</Top><Left>1.8in</Left><Height>0.2in</Height><Width>1.7in</Width>
         <Style><Border><Style>None</Style></Border><PaddingLeft>2pt</PaddingLeft></Style>
       </Textbox>
       <Textbox Name="lblBillW">
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>Bill Wazan Wasul :</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
         <rd:DefaultName>lblBillW</rd:DefaultName>
-        <Top>3.48in</Top><Left>0in</Left><Height>0.2in</Height><Width>1.8in</Width>
+        <Top>0.24in</Top><Left>0in</Left><Height>0.2in</Height><Width>1.8in</Width>
         <Style><Border><Style>None</Style></Border><PaddingLeft>4pt</PaddingLeft></Style>
       </Textbox>
       <Textbox Name="valBillW">
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!billwazan.Value, "DataSet1")</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
         <rd:DefaultName>valBillW</rd:DefaultName>
-        <Top>3.48in</Top><Left>1.8in</Left><Height>0.2in</Height><Width>1.7in</Width>
+        <Top>0.24in</Top><Left>1.8in</Left><Height>0.2in</Height><Width>1.7in</Width>
         <Style><Border><Style>None</Style></Border><PaddingLeft>2pt</PaddingLeft></Style>
       </Textbox>
       <Textbox Name="lblBakaya">
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>Bakaya :</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
         <rd:DefaultName>lblBakaya</rd:DefaultName>
-        <Top>3.68in</Top><Left>0in</Left><Height>0.2in</Height><Width>1.8in</Width>
+        <Top>0.44in</Top><Left>0in</Left><Height>0.2in</Height><Width>1.8in</Width>
         <Style><Border><Style>None</Style></Border><PaddingLeft>4pt</PaddingLeft></Style>
       </Textbox>
       <Textbox Name="valBakaya">
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!bakaya.Value, "DataSet1")</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
         <rd:DefaultName>valBakaya</rd:DefaultName>
-        <Top>3.68in</Top><Left>1.8in</Left><Height>0.2in</Height><Width>1.7in</Width>
+        <Top>0.44in</Top><Left>1.8in</Left><Height>0.2in</Height><Width>1.7in</Width>
         <Style><Border><Style>None</Style></Border><PaddingLeft>2pt</PaddingLeft></Style>
       </Textbox>
       <Textbox Name="lblMatti">
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>Matti :</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
         <rd:DefaultName>lblMatti</rd:DefaultName>
-        <Top>3.88in</Top><Left>0in</Left><Height>0.2in</Height><Width>1.8in</Width>
+        <Top>0.64in</Top><Left>0in</Left><Height>0.2in</Height><Width>1.8in</Width>
         <Style><Border><Style>None</Style></Border><PaddingLeft>4pt</PaddingLeft></Style>
       </Textbox>
       <Textbox Name="valMatti">
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!matti.Value, "DataSet1")</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
         <rd:DefaultName>valMatti</rd:DefaultName>
-        <Top>3.88in</Top><Left>1.8in</Left><Height>0.2in</Height><Width>1.7in</Width>
+        <Top>0.64in</Top><Left>1.8in</Left><Height>0.2in</Height><Width>1.7in</Width>
         <Style><Border><Style>None</Style></Border><PaddingLeft>2pt</PaddingLeft></Style>
       </Textbox>
       <Textbox Name="lblBardana">
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>Bardana :</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
         <rd:DefaultName>lblBardana</rd:DefaultName>
-        <Top>4.08in</Top><Left>0in</Left><Height>0.2in</Height><Width>1.8in</Width>
+        <Top>0.84in</Top><Left>0in</Left><Height>0.2in</Height><Width>1.8in</Width>
         <Style><Border><Style>None</Style></Border><PaddingLeft>4pt</PaddingLeft></Style>
       </Textbox>
       <Textbox Name="valBardana">
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!bardana.Value, "DataSet1")</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
         <rd:DefaultName>valBardana</rd:DefaultName>
-        <Top>4.08in</Top><Left>1.8in</Left><Height>0.2in</Height><Width>1.7in</Width>
+        <Top>0.84in</Top><Left>1.8in</Left><Height>0.2in</Height><Width>1.7in</Width>
         <Style><Border><Style>None</Style></Border><PaddingLeft>2pt</PaddingLeft></Style>
       </Textbox>
+        </ReportItems>
+        <Top>3.24in</Top><Left>0in</Left><Height>1.06in</Height><Width>3.6in</Width>
+        <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border></Style>
+      </Rectangle>
       <Line Name="lineBottom">
         <Top>4.42in</Top><Left>0in</Left><Height>0in</Height><Width>7.9in</Width>
         <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border></Style>

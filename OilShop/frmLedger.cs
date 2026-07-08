@@ -285,7 +285,8 @@ namespace OilShop
         private void frmLedger_Load(object sender, EventArgs e)
         {
             getcustomer();
-            date1.Value = DateTime.Now.AddDays(1);   // DATE FROM (top box) defaults to tomorrow
+            date1.Value = DateTime.Now;   // DATE FROM defaults to today
+            date2.Value = DateTime.Now;   // DATE TO defaults to today -> shows today's records on customer select
             date1.Focus();
         }
 
