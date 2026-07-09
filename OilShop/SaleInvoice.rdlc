@@ -102,7 +102,7 @@
         <Style><Border><Style>None</Style></Border><PaddingLeft>4pt</PaddingLeft></Style>
       </Textbox>
       <Textbox Name="valBillNo">
-        <Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!Billno.Value, "DataSet1")</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+        <Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!Billno.Value, "DataSet1")</Value><Style><FontFamily>Tahoma</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style></TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
         <rd:DefaultName>valBillNo</rd:DefaultName>
         <Top>0.05in</Top><Left>0.9in</Left><Height>0.24in</Height><Width>1.4in</Width>
         <Style><Border><Style>None</Style></Border><PaddingLeft>2pt</PaddingLeft></Style>

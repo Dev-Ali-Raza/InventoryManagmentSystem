@@ -606,7 +606,7 @@
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(72, 17);
             this.label11.TabIndex = 67;
-            this.label11.Text = "QUANTITY";
+            this.label11.Text = "WEIGHT";
             // 
             // pqty
             // 
