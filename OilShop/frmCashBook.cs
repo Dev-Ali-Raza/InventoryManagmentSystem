@@ -655,7 +655,20 @@ namespace OilShop
         private void button4_Click(object sender, EventArgs e)
         {
             this.Close();
-            frmBillBook fcb = new frmBillBook(f1);
+            frmBillBook fcb = new frmBillBook(f1, "purchase");
+            fcb.Hide();
+            fcb.TopLevel = false;
+            f1.panel2.Controls.Add(fcb);
+            fcb.BringToFront();
+            fcb.Show();
+
+
+        }
+
+        private void btnSaleCB_Click(object sender, EventArgs e)
+        {
+            this.Close();
+            frmBillBook fcb = new frmBillBook(f1, "sale");
             fcb.Hide();
             fcb.TopLevel = false;
             f1.panel2.Controls.Add(fcb);

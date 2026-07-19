@@ -124,7 +124,11 @@
             // 
             // ptype
             // 
+            this.ptype.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.ptype.FormattingEnabled = true;
+            this.ptype.Items.AddRange(new object[] {
+            "RAW",
+            "FINISHED"});
             this.ptype.Location = new System.Drawing.Point(103, 144);
             this.ptype.MaxDropDownItems = 3;
             this.ptype.Name = "ptype";

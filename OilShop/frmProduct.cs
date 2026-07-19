@@ -34,17 +34,10 @@ namespace OilShop
 
         public void gettypedata()
         {
-            cn.Open();
-            cm = new SqlCommand("select * from tblProductType", cn);
-            SqlDataAdapter da = new SqlDataAdapter(cm);
-            DataSet ds = new DataSet();
-            da.Fill(ds);
-            ptype.ValueMember = "ptype";
-            ptype.DisplayMember = "ptype";
-            ptype.DataSource = ds.Tables[0];
-            cm.ExecuteNonQuery();
-            cn.Close();
-
+            ptype.Items.Clear();
+            ptype.Items.Add("RAW");
+            ptype.Items.Add("FINISHED");
+            ptype.SelectedIndex = -1;
         }
 
         private void s_Click(object sender, EventArgs e)
@@ -92,13 +85,17 @@ namespace OilShop
         {
             try
             {
-                if (pcode.Text != string.Empty && pname.Text != string.Empty)
+                if (ptype.SelectedIndex == -1)
+                {
+                    MessageBox.Show("PLEASE SELECT PRODUCT TYPE");
+                }
+                else if (pcode.Text != string.Empty && pname.Text != string.Empty)
                 {
                     if (MessageBox.Show("Are you sure you want to add this Product?", "Save", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                     {
 
                         cn.Open();
-                        cm = new SqlCommand("INSERT INTO tblProduct(pcode,pname,ptype) VALUES (@pcode,@pname,@ptype)", cn);
+                        cm = new SqlCommand("INSERT INTO tblProduct(pcode,pname,ptype,qty,cprice,sprice,amount) VALUES (@pcode,@pname,@ptype,0,0,0,0)", cn);
                         cm.Parameters.AddWithValue("@pcode", pcode.Text);
                         cm.Parameters.AddWithValue("@pname", pname.Text);
                         cm.Parameters.AddWithValue("@ptype", ptype.Text);
@@ -126,6 +123,7 @@ namespace OilShop
         {
             pcode.Clear();
             pname.Clear();
+            ptype.SelectedIndex = -1;
 
             pcode.Enabled = true;
             pcode.Focus();
@@ -158,7 +156,7 @@ namespace OilShop
         {
             pcode.Text = dataGridView1.Rows[e.RowIndex].Cells[1].Value.ToString();
             pname.Text = dataGridView1.Rows[e.RowIndex].Cells[2].Value.ToString();
-            ptype.Text = dataGridView1.Rows[e.RowIndex].Cells[3].Value.ToString();
+            ptype.SelectedIndex = ptype.FindStringExact(dataGridView1.Rows[e.RowIndex].Cells[3].Value.ToString());
             namee = dataGridView1.Rows[e.RowIndex].Cells[2].Value.ToString();
             pname.Focus();
             pcode.Enabled = false;
@@ -195,6 +193,11 @@ namespace OilShop
         {
             try
             {
+                if (ptype.SelectedIndex == -1)
+                {
+                    MessageBox.Show("PLEASE SELECT PRODUCT TYPE");
+                    return;
+                }
                 if (MessageBox.Show("Are you sure you want to Update?", "Update", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
 

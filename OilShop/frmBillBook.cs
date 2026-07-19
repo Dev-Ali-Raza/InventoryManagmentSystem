@@ -25,9 +25,30 @@ namespace OilShop
             f1 = ff;
         }
 
+        public frmBillBook(Form1 ff, string mode) : this(ff)
+        {
+            if (mode == "purchase")
+            {
+                purchase.Checked = true;
+                sale.Visible = false;
+            }
+            else
+            {
+                sale.Checked = true;
+                purchase.Visible = false;
+            }
+        }
+
         private void frmBillBook_Load(object sender, EventArgs e)
         {
-            getbillnosale();
+            if (purchase.Checked)
+            {
+                getbillnopurchase();
+            }
+            else
+            {
+                getbillnosale();
+            }
             getcustomer();
             getproductname();
 
@@ -311,25 +332,7 @@ namespace OilShop
                             cm.ExecuteNonQuery();
                             cn.Close();
 
-                            cn.Open();
-                            cm = new SqlCommand("select cprice from tblProduct", cn);
-                            dr = cm.ExecuteReader();
-                            dr.Read();
-                            if (dr["cprice"].ToString() == "0")
-                            {
-                                dr.Close();
-                                cm = new SqlCommand("Update tblProduct set  cprice = cprice + '" + double.Parse(dataGridView1.Rows[rownumber].Cells[4].Value.ToString()) + "'   where pcode = '" + dataGridView1.Rows[rownumber].Cells[1].Value.ToString() + "'", cn);
-                                cm.ExecuteNonQuery();
-
-                            }
-                            else
-                            {
-                                dr.Close();
-                                cm = new SqlCommand("Update tblProduct set  cprice = (cprice + '" + double.Parse(dataGridView1.Rows[rownumber].Cells[4].Value.ToString()) + "')/2   where pcode = '" + dataGridView1.Rows[rownumber].Cells[1].Value.ToString() + "'", cn);
-                                cm.ExecuteNonQuery();
-                            }
-
-                            cn.Close();
+                            Costing.Recalc(dataGridView1.Rows[rownumber].Cells[1].Value.ToString());
                         }
                         productname.Clear();
                         productname.Focus();
@@ -590,6 +593,11 @@ namespace OilShop
                     cm.ExecuteNonQuery();
                     cn.Close();
 
+                    for (int i = 0; i < dt.Rows.Count; i++)
+                    {
+                        Costing.Recalc(dt.Rows[i]["pcode"].ToString());
+                    }
+
                     cn.Open();
                     cm = new SqlCommand("Delete from tblRecipt where vno = '" + Billno.Text + "' and vtype = '" + "PV" + "' ", cn);
                     cm.ExecuteNonQuery();
@@ -733,19 +741,7 @@ namespace OilShop
                                 }
                             }
 
-                            cn.Open();
-                            cm = new SqlCommand("select cprice from tblProduct  where pcode = '" + this.ledger.Rows[e.RowIndex].Cells[1].Value.ToString() + "'", cn);
-                            dr = cm.ExecuteReader();
-                            dr.Read();
-                            double f = double.Parse(this.ledger.Rows[e.RowIndex].Cells[4].Value.ToString()) - double.Parse(dr["cprice"].ToString());
-                            if (dr.HasRows)
-                            {
-                                dr.Close();
-                                cm = new SqlCommand("Update tblProduct set  cprice = cprice - '" + f + "'   where pcode = '" + this.ledger.Rows[e.RowIndex].Cells[1].Value.ToString() + "'", cn);
-                                cm.ExecuteNonQuery();
-                                
-                            }
-                            cn.Close();
+                            string delcode = this.ledger.Rows[e.RowIndex].Cells[1].Value.ToString();
 
                             cn.Open();
                             if (this.ledger.RowCount == 1)
@@ -765,6 +761,7 @@ namespace OilShop
                             cm.ExecuteNonQuery();
                             cn.Close();
 
+                            Costing.Recalc(delcode);
                             LoadRecordsPurchase();
                             MessageBox.Show("ROW has been Successfully DELETED. ");
                         }
@@ -1219,25 +1216,7 @@ namespace OilShop
 
                         if (pprice.Text != string.Empty)
                         {
-                            cn.Open();
-                            cm = new SqlCommand("select sprice from tblProduct", cn);
-                            dr = cm.ExecuteReader();
-                            dr.Read();
-                            if (dr["sprice"].ToString() == "0")
-                            {
-                                dr.Close();
-                                cm = new SqlCommand("Update tblProduct set  cprice = cprice + '" + double.Parse(pprice.Text) + "'   where pcode = '" + pcode.Text + "'", cn);
-                                cm.ExecuteNonQuery();
-
-                            }
-                            else
-                            {
-                                dr.Close();
-                                cm = new SqlCommand("Update tblProduct set  cprice = (cprice + '" + double.Parse(pprice.Text) + "')/2   where pcode = '" + pcode.Text + "'", cn);
-                                cm.ExecuteNonQuery();
-                            }
-
-                            cn.Close();
+                            Costing.Recalc(pcode.Text);
                         }
                         clear1();
                     }

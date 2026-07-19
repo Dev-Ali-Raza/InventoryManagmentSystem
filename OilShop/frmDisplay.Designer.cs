@@ -38,6 +38,8 @@
             this.textBox1 = new System.Windows.Forms.TextBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.btnsodabook = new System.Windows.Forms.Button();
+            this.btnSale = new System.Windows.Forms.Button();
+            this.btnConversion = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
@@ -92,9 +94,9 @@
             this.btnBillBook.ForeColor = System.Drawing.Color.White;
             this.btnBillBook.Location = new System.Drawing.Point(85, 426);
             this.btnBillBook.Name = "btnBillBook";
-            this.btnBillBook.Size = new System.Drawing.Size(1172, 52);
+            this.btnBillBook.Size = new System.Drawing.Size(578, 52);
             this.btnBillBook.TabIndex = 3;
-            this.btnBillBook.Text = "BILL BOOK";
+            this.btnBillBook.Text = "PURCHASE";
             this.btnBillBook.UseVisualStyleBackColor = false;
             this.btnBillBook.Click += new System.EventHandler(this.btnBillBook_Click);
             // 
@@ -161,10 +163,39 @@
             this.btnsodabook.TabIndex = 8;
             this.btnsodabook.Text = "SODA BOOK";
             this.btnsodabook.UseVisualStyleBackColor = false;
+            this.btnsodabook.Visible = false;
             this.btnsodabook.Click += new System.EventHandler(this.btnsodabook_Click);
-            // 
+            //
+            // btnSale
+            //
+            this.btnSale.BackColor = System.Drawing.Color.DarkRed;
+            this.btnSale.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSale.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSale.ForeColor = System.Drawing.Color.White;
+            this.btnSale.Location = new System.Drawing.Point(679, 426);
+            this.btnSale.Name = "btnSale";
+            this.btnSale.Size = new System.Drawing.Size(578, 52);
+            this.btnSale.TabIndex = 10;
+            this.btnSale.Text = "SALE";
+            this.btnSale.UseVisualStyleBackColor = false;
+            this.btnSale.Click += new System.EventHandler(this.btnSale_Click);
+            //
+            // btnConversion
+            //
+            this.btnConversion.BackColor = System.Drawing.Color.DarkRed;
+            this.btnConversion.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnConversion.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnConversion.ForeColor = System.Drawing.Color.White;
+            this.btnConversion.Location = new System.Drawing.Point(85, 484);
+            this.btnConversion.Name = "btnConversion";
+            this.btnConversion.Size = new System.Drawing.Size(1172, 52);
+            this.btnConversion.TabIndex = 11;
+            this.btnConversion.Text = "CONVERSION";
+            this.btnConversion.UseVisualStyleBackColor = false;
+            this.btnConversion.Click += new System.EventHandler(this.btnConversion_Click);
+            //
             // label1
-            // 
+            //
             this.label1.AutoSize = true;
             this.label1.BackColor = System.Drawing.SystemColors.Desktop;
             this.label1.Font = new System.Drawing.Font("Segoe UI Semibold", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -183,6 +214,8 @@
             this.ClientSize = new System.Drawing.Size(1358, 664);
             this.ControlBox = false;
             this.Controls.Add(this.label1);
+            this.Controls.Add(this.btnConversion);
+            this.Controls.Add(this.btnSale);
             this.Controls.Add(this.btnsodabook);
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.textBox1);
@@ -216,6 +249,8 @@
         public System.Windows.Forms.Button btnReport;
         private System.Windows.Forms.PictureBox pictureBox1;
         public System.Windows.Forms.Button btnsodabook;
+        public System.Windows.Forms.Button btnSale;
+        public System.Windows.Forms.Button btnConversion;
         private System.Windows.Forms.Label label1;
     }
 }

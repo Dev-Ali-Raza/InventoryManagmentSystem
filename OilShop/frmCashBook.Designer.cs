@@ -101,6 +101,7 @@
             this.button2 = new System.Windows.Forms.Button();
             this.button3 = new System.Windows.Forms.Button();
             this.button4 = new System.Windows.Forms.Button();
+            this.btnSaleCB = new System.Windows.Forms.Button();
             this.idrep = new System.Windows.Forms.TextBox();
             this.idpay = new System.Windows.Forms.TextBox();
             this.button5 = new System.Windows.Forms.Button();
@@ -889,14 +890,28 @@
             this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.button4.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button4.ForeColor = System.Drawing.Color.White;
-            this.button4.Location = new System.Drawing.Point(482, 607);
+            this.button4.Location = new System.Drawing.Point(453, 607);
             this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(99, 34);
+            this.button4.Size = new System.Drawing.Size(92, 34);
             this.button4.TabIndex = 73;
-            this.button4.Text = "BILL BOOK";
+            this.button4.Text = "PURCHASE";
             this.button4.UseVisualStyleBackColor = false;
             this.button4.Click += new System.EventHandler(this.button4_Click);
-            // 
+            //
+            // btnSaleCB
+            //
+            this.btnSaleCB.BackColor = System.Drawing.Color.DarkRed;
+            this.btnSaleCB.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnSaleCB.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSaleCB.ForeColor = System.Drawing.Color.White;
+            this.btnSaleCB.Location = new System.Drawing.Point(549, 607);
+            this.btnSaleCB.Name = "btnSaleCB";
+            this.btnSaleCB.Size = new System.Drawing.Size(65, 34);
+            this.btnSaleCB.TabIndex = 78;
+            this.btnSaleCB.Text = "SALE";
+            this.btnSaleCB.UseVisualStyleBackColor = false;
+            this.btnSaleCB.Click += new System.EventHandler(this.btnSaleCB_Click);
+            //
             // idrep
             // 
             this.idrep.Location = new System.Drawing.Point(114, 33);
@@ -939,6 +954,7 @@
             this.Controls.Add(this.button5);
             this.Controls.Add(this.idpay);
             this.Controls.Add(this.idrep);
+            this.Controls.Add(this.btnSaleCB);
             this.Controls.Add(this.button4);
             this.Controls.Add(this.button3);
             this.Controls.Add(this.button2);
@@ -1069,6 +1085,7 @@
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Button button3;
         private System.Windows.Forms.Button button4;
+        private System.Windows.Forms.Button btnSaleCB;
         private System.Windows.Forms.TextBox idrep;
         private System.Windows.Forms.TextBox idpay;
         private System.Windows.Forms.Button button5;

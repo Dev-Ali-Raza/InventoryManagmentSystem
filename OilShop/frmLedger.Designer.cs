@@ -56,6 +56,7 @@
             this.cname = new System.Windows.Forms.ComboBox();
             this.btnPrint = new System.Windows.Forms.Button();
             this.billbook = new System.Windows.Forms.Button();
+            this.btnSaleLg = new System.Windows.Forms.Button();
             this.cashbook = new System.Windows.Forms.Button();
             this.FullList = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
@@ -347,12 +348,26 @@
             this.billbook.ForeColor = System.Drawing.Color.White;
             this.billbook.Location = new System.Drawing.Point(866, 624);
             this.billbook.Name = "billbook";
-            this.billbook.Size = new System.Drawing.Size(194, 30);
+            this.billbook.Size = new System.Drawing.Size(94, 30);
             this.billbook.TabIndex = 76;
-            this.billbook.Text = "BILL BOOK";
+            this.billbook.Text = "PURCHASE";
             this.billbook.UseVisualStyleBackColor = false;
             this.billbook.Click += new System.EventHandler(this.billbook_Click);
-            // 
+            //
+            // btnSaleLg
+            //
+            this.btnSaleLg.BackColor = System.Drawing.Color.DarkRed;
+            this.btnSaleLg.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnSaleLg.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSaleLg.ForeColor = System.Drawing.Color.White;
+            this.btnSaleLg.Location = new System.Drawing.Point(966, 624);
+            this.btnSaleLg.Name = "btnSaleLg";
+            this.btnSaleLg.Size = new System.Drawing.Size(94, 30);
+            this.btnSaleLg.TabIndex = 81;
+            this.btnSaleLg.Text = "SALE";
+            this.btnSaleLg.UseVisualStyleBackColor = false;
+            this.btnSaleLg.Click += new System.EventHandler(this.btnSaleLg_Click);
+            //
             // cashbook
             // 
             this.cashbook.BackColor = System.Drawing.Color.DarkRed;
@@ -435,6 +450,7 @@
             this.Controls.Add(this.button1);
             this.Controls.Add(this.FullList);
             this.Controls.Add(this.billbook);
+            this.Controls.Add(this.btnSaleLg);
             this.Controls.Add(this.cashbook);
             this.Controls.Add(this.btnPrint);
             this.Controls.Add(this.label7);
@@ -493,6 +509,7 @@
         public System.Windows.Forms.DateTimePicker date2;
         public System.Windows.Forms.TextBox opnbal;
         private System.Windows.Forms.Button billbook;
+        private System.Windows.Forms.Button btnSaleLg;
         private System.Windows.Forms.Button cashbook;
         private System.Windows.Forms.Button FullList;
         private System.Windows.Forms.Button button1;

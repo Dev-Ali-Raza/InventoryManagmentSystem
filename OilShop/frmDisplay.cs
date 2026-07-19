@@ -50,6 +50,10 @@ namespace OilShop
             {
                 btnBillBook.PerformClick();
             }
+            if (e.Control == true && e.KeyCode == Keys.S)
+            {
+                btnSale.PerformClick();
+            }
             if (e.Control == true && e.KeyCode == Keys.L)
             {
                 btnledger.PerformClick();
@@ -70,7 +74,27 @@ namespace OilShop
 
         private void btnBillBook_Click(object sender, EventArgs e)
         {
-            frmBillBook fcb = new frmBillBook(f1);
+            frmBillBook fcb = new frmBillBook(f1, "purchase");
+            fcb.Hide();
+            fcb.TopLevel = false;
+            f1.panel2.Controls.Add(fcb);
+            fcb.BringToFront();
+            fcb.Show();
+        }
+
+        private void btnSale_Click(object sender, EventArgs e)
+        {
+            frmBillBook fcb = new frmBillBook(f1, "sale");
+            fcb.Hide();
+            fcb.TopLevel = false;
+            f1.panel2.Controls.Add(fcb);
+            fcb.BringToFront();
+            fcb.Show();
+        }
+
+        private void btnConversion_Click(object sender, EventArgs e)
+        {
+            frmConversion fcb = new frmConversion(f1);
             fcb.Hide();
             fcb.TopLevel = false;
             f1.panel2.Controls.Add(fcb);

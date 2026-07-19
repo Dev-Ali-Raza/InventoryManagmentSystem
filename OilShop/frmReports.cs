@@ -188,53 +188,18 @@ namespace OilShop
         {
             try
             {
-              
-
-                for (int j = 0; j < productbox.Items.Count; j++)
-                {
-                    cn.Open();
-                    cm = new SqlCommand("Select sum(qty) from tblSale where pname = '" + productbox.GetItemText(productbox.Items[j]) + "' ", cn);
-                    SqlDataAdapter da = new SqlDataAdapter(cm);
-                    DataTable dt = new DataTable();
-                    da.Fill(dt);
-                    cn.Close();
-
-                    cn.Open();
-                    cm = new SqlCommand("Select sum(qty) from tblPurchase where pname = '" + productbox.GetItemText(productbox.Items[j]) + "' ", cn);
-                    SqlDataAdapter da1 = new SqlDataAdapter(cm);
-                    DataTable dt1 = new DataTable();
-                    da1.Fill(dt1);
-                    cn.Close();
-
-                    Double t;
-                    Double p, s;
-                    if (dt.Rows[0][0] != DBNull.Value)
-                    {
-                        s = Double.Parse(dt.Rows[0][0].ToString());
-                    }
-                    else
-                    {
-                        s = 0;
-                    }
-                    if (dt1.Rows[0][0] != DBNull.Value)
-                    {
-                        p = Double.Parse(dt1.Rows[0][0].ToString());
-                    }
-                    else
-                    {
-                        p = 0;
-                    }
-                    t = p - s ;
-
-                   
-                        cn.Open();
-                        cm = new SqlCommand("Update tblProduct set qty = @qty  where pname = '" + productbox.GetItemText(productbox.Items[j]) + "'", cn);
-                        cm.Parameters.AddWithValue("@qty", t);
-                        cm.ExecuteNonQuery();
-                        cn.Close();
-                    
-                }
-
+                // Stock = purchased - sold - raw consumed by conversions + finished produced by conversions.
+                // Conversions must be included or this recalculation wipes every conversion's effect on stock.
+                cn.Open();
+                cm = new SqlCommand(@"update p set qty = ISNULL(pu.q,0) - ISNULL(sa.q,0) - ISNULL(cr.q,0) + ISNULL(cf.q,0)
+                    from tblProduct p
+                    left join (select pcode, sum(qty) as q from tblPurchase group by pcode) pu on pu.pcode = p.pcode
+                    left join (select pcode, sum(qty) as q from tblSale group by pcode) sa on sa.pcode = p.pcode
+                    left join (select pcode, sum(qty) as q from tblConversion where side = 'RAW' group by pcode) cr on cr.pcode = p.pcode
+                    left join (select pcode, sum(qty) as q from tblConversion where side = 'FIN' group by pcode) cf on cf.pcode = p.pcode", cn);
+                cm.ExecuteNonQuery();
+                cn.Close();
+                Costing.RecalcAll();
             }
             catch (Exception ex)
             {
@@ -250,194 +215,80 @@ namespace OilShop
             bp.ShowDialog();
         }
 
-        public void profit()
+        // A conversion moves value between products, so it counts on both sides:
+        // the finished item is bought in at cost (side FIN) and the raw item is issued out at cost (side RAW).
+        // Charge lines (side EXP) are already inside the finished cost, so they are never counted again here.
+        const string PROFITSQL = @"insert into tblProfit (pname,purchase,sale,profit)
+            select p.pname,
+                   ISNULL(pu.t,0) + ISNULL(cf.t,0),
+                   ISNULL(sa.t,0) + ISNULL(cr.t,0),
+                   (ISNULL(sa.t,0) + ISNULL(cr.t,0)) - (ISNULL(pu.t,0) + ISNULL(cf.t,0))
+            from tblProduct p
+            left join (select pcode, sum(Total) t from tblPurchase where Date between @d1 and @d2 group by pcode) pu on pu.pcode = p.pcode
+            left join (select pcode, sum(Total) t from tblSale     where Date between @d1 and @d2 group by pcode) sa on sa.pcode = p.pcode
+            left join (select pcode, sum(total) t from tblConversion where side = 'FIN' and Date between @d1 and @d2 group by pcode) cf on cf.pcode = p.pcode
+            left join (select pcode, sum(total) t from tblConversion where side = 'RAW' and Date between @d1 and @d2 group by pcode) cr on cr.pcode = p.pcode
+            where @pname is null or p.pname = @pname
+            order by p.pname";
+
+        private void buildprofit(string pname, DateTime d1, DateTime d2)
         {
-            cn.Open();
-            cm = new SqlCommand("delete from tblProfit", cn);
-            cm.ExecuteNonQuery();
-            cn.Close();
-
-            cn.Open();
-            cm = new SqlCommand("select pname from tblProduct order by pname asc", cn);
-            SqlDataAdapter da1 = new SqlDataAdapter(cm);
-            DataTable dt1 = new DataTable();
-            DataTable dt2 = new DataTable();
-            DataTable dt3 = new DataTable();
-            da1.Fill(dt1);
-            cn.Close();
-
-
-            for (int j = 0; j < dt1.Rows.Count; j++)
-            {
-
-                cn.Open();
-                cm = new SqlCommand("select Sum(c.Total) from tblSale as c inner join tblProduct as p on c.pcode = p.pcode where p.pname like '" + dt1.Rows[j][0] + "'", cn);
-                SqlDataAdapter da2 = new SqlDataAdapter(cm);
-
-                da2.Fill(dt2);
-                if (dt2.Rows.Count <= j)
-                {
-                    dt2.Rows.Add("0");
-                }
-                cn.Close();
-            }
-
-            for (int j = 0; j < dt1.Rows.Count; j++)
-            {
-
-                cn.Open();
-                cm = new SqlCommand("select Sum(c.Total) from tblPurchase as c inner join tblProduct as p on c.pcode = p.pcode where p.pname like '" + dt1.Rows[j][0] + "'", cn);
-                SqlDataAdapter da3 = new SqlDataAdapter(cm);
-                
-                da3.Fill(dt3);
-                if (dt3.Rows.Count <= j)
-                {
-                    dt3.Rows.Add("0");
-                }
-                cn.Close();
-            }
-
-            for(int k = 0; k < dt1.Rows.Count; k++)
-            {
-                cn.Open();
-                cm = new SqlCommand("insert into tblProfit (pname,purchase,sale,profit) values (@pname,@purchase,@sale,@profit)", cn);
-                cm.Parameters.AddWithValue("@pname", dt1.Rows[k][0]);
-                cm.Parameters.AddWithValue("@purchase", dt3.Rows[k][0]);
-                cm.Parameters.AddWithValue("@sale", dt2.Rows[k][0]);
-                if (dt2.Rows[k][0] != DBNull.Value && dt3.Rows[k][0] != DBNull.Value)
-                {
-                    cm.Parameters.AddWithValue("@profit", float.Parse(dt2.Rows[k][0].ToString()) - float.Parse(dt3.Rows[k][0].ToString()));
-                }
-                else if (dt2.Rows[k][0] != DBNull.Value)
-                {
-                    cm.Parameters.AddWithValue("@profit", "-" +  dt2.Rows[k][0].ToString());
-                }
-                else if (dt3.Rows[k][0] != DBNull.Value)
-                {
-                    cm.Parameters.AddWithValue("@profit", dt3.Rows[k][0]);
-                }
-                else 
-                {
-                    cm.Parameters.AddWithValue("@profit", "0");
-                }
-                cm.ExecuteNonQuery();
-                cn.Close();
-            }
-
-        }
-
-        public void profitMonthly()
-        {
-            cn.Open();
-            cm = new SqlCommand("delete from tblProfit", cn);
-            cm.ExecuteNonQuery();
-            cn.Close();
-
-            cn.Open();
-            cm = new SqlCommand("select pname from tblProduct order by pname asc", cn);
-            SqlDataAdapter da1 = new SqlDataAdapter(cm);
-            DataTable dt1 = new DataTable();
-            DataTable dt2 = new DataTable();
-            DataTable dt3 = new DataTable();
-            da1.Fill(dt1);
-            cn.Close();
-
-
-                cn.Open();
-                cm = new SqlCommand("select Sum(Total) from tblSale where  Date between '" + date1.Value + "' and '" + date2.Value + "'", cn);
-                SqlDataAdapter da2 = new SqlDataAdapter(cm);
-
-                da2.Fill(dt2);
-        
-                cn.Close();
-            
-
-         
-
-                cn.Open();
-                cm = new SqlCommand("select Sum(Total) from tblPurchase  where  Date between '" + date1.Value + "' and '" + date2.Value + "'", cn);
-                SqlDataAdapter da3 = new SqlDataAdapter(cm);
-
-                da3.Fill(dt3);
-               
-                cn.Close();
-
-            cn.Open();
-            cm = new SqlCommand("insert into tblProfit (pname,purchase,sale,profit) values (@pname,@purchase,@sale,@profit)", cn);
-            cm.Parameters.AddWithValue("@pname", "ALL PRODUCT");
-            cm.Parameters.AddWithValue("@purchase", dt3.Rows[0][0]);
-            cm.Parameters.AddWithValue("@sale", dt2.Rows[0][0]);
-            if (dt2.Rows[0][0] != DBNull.Value && dt3.Rows[0][0] != DBNull.Value)
-            {
-                cm.Parameters.AddWithValue("@profit", float.Parse(dt2.Rows[0][0].ToString()) - float.Parse(dt3.Rows[0][0].ToString()));
-            }
-            else if (dt2.Rows[0][0] != DBNull.Value)
-            {
-                cm.Parameters.AddWithValue("@profit", "-" + dt2.Rows[0][0].ToString());
-            }
-            else if (dt3.Rows[0][0] != DBNull.Value)
-            {
-                cm.Parameters.AddWithValue("@profit", dt3.Rows[0][0]);
-            }
-            else
-            {
-                cm.Parameters.AddWithValue("@profit", "0");
-            }
-            cm.ExecuteNonQuery();
-            cn.Close();
-
-
-        }
-        public void profitproductwise()
-        {
-            if (productbox.SelectedValue != null)
+            try
             {
                 cn.Open();
                 cm = new SqlCommand("delete from tblProfit", cn);
                 cm.ExecuteNonQuery();
-                cn.Close();
-
-                DataTable dt2 = new DataTable();
-                DataTable dt3 = new DataTable();
-
-
-                cn.Open();
-                cm = new SqlCommand("select Sum(c.Total) from tblSale as c inner join tblProduct as p on c.pcode = p.pcode where p.pname like '" + productbox.SelectedValue + "'", cn);
-                SqlDataAdapter da2 = new SqlDataAdapter(cm);
-                da2.Fill(dt2);
-                cn.Close();
-
-
-
-                cn.Open();
-                cm = new SqlCommand("select Sum(c.Total) from tblPurchase as c inner join tblProduct as p on c.pcode = p.pcode where p.pname like '" + productbox.SelectedValue + "'", cn);
-                SqlDataAdapter da3 = new SqlDataAdapter(cm);
-                da3.Fill(dt3);
-                cn.Close();
-
-                cn.Open();
-                cm = new SqlCommand("insert into tblProfit (pname,purchase,sale,profit) values (@pname,@purchase,@sale,@profit)", cn);
-                cm.Parameters.AddWithValue("@pname", productbox.SelectedValue);
-                cm.Parameters.AddWithValue("@purchase", dt3.Rows[0][0]);
-                cm.Parameters.AddWithValue("@sale", dt2.Rows[0][0]);
-                if (dt2.Rows[0][0] != DBNull.Value && dt3.Rows[0][0] != DBNull.Value)
-                {
-                    cm.Parameters.AddWithValue("@profit", float.Parse(dt2.Rows[0][0].ToString()) - float.Parse(dt3.Rows[0][0].ToString()));
-                }
-                else if (dt2.Rows[0][0] != DBNull.Value)
-                {
-                    cm.Parameters.AddWithValue("@profit", "-" + dt2.Rows[0][0].ToString());
-                }
-                else if (dt3.Rows[0][0] != DBNull.Value)
-                {
-                    cm.Parameters.AddWithValue("@profit", dt3.Rows[0][0]);
-                }
-                else
-                {
-                    cm.Parameters.AddWithValue("@profit", "0");
-                }
+                cm = new SqlCommand(PROFITSQL, cn);
+                cm.Parameters.AddWithValue("@pname", (object)pname ?? DBNull.Value);
+                cm.Parameters.AddWithValue("@d1", d1);
+                cm.Parameters.AddWithValue("@d2", d2);
                 cm.ExecuteNonQuery();
                 cn.Close();
+            }
+            catch (Exception ex)
+            {
+                cn.Close();
+                MessageBox.Show(ex.Message);
+            }
+        }
+
+        public void profit()
+        {
+            buildprofit(null, new DateTime(2000, 1, 1), new DateTime(2099, 12, 31));
+        }
+
+        // Company total for the date range: real trading only. Internal conversions are NOT sales,
+        // so they are excluded here; the cash charges booked on them (side EXP) are a real cost and are included.
+        public void profitMonthly()
+        {
+            try
+            {
+                cn.Open();
+                cm = new SqlCommand("delete from tblProfit", cn);
+                cm.ExecuteNonQuery();
+                cm = new SqlCommand(@"insert into tblProfit (pname,purchase,sale,profit)
+                    select 'ALL PRODUCT', pur, sal, sal - pur from (
+                      select
+                        (select ISNULL(sum(Total),0) from tblPurchase where Date between @d1 and @d2)
+                      + (select ISNULL(sum(total),0) from tblConversion where side = 'EXP' and Date between @d1 and @d2) as pur,
+                        (select ISNULL(sum(Total),0) from tblSale where Date between @d1 and @d2) as sal) x", cn);
+                cm.Parameters.AddWithValue("@d1", date1.Value.Date);
+                cm.Parameters.AddWithValue("@d2", date2.Value.Date.AddDays(1).AddSeconds(-1));
+                cm.ExecuteNonQuery();
+                cn.Close();
+            }
+            catch (Exception ex)
+            {
+                cn.Close();
+                MessageBox.Show(ex.Message);
+            }
+        }
+
+        public void profitproductwise()
+        {
+            if (productbox.SelectedValue != null)
+            {
+                buildprofit(productbox.SelectedValue.ToString(), new DateTime(2000, 1, 1), new DateTime(2099, 12, 31));
             }
             else
             {
