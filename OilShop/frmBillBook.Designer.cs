@@ -761,7 +761,7 @@
             this.date1.CustomFormat = " dd/MM/yyyy";
             this.date1.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.date1.Location = new System.Drawing.Point(83, 63);
-            this.date1.MaxDate = new System.DateTime(2999, 12, 31, 0, 0, 0, 0);
+            this.date1.MaxDate = new System.DateTime(2027, 6, 30, 0, 0, 0, 0);
             this.date1.Name = "date1";
             this.date1.Size = new System.Drawing.Size(199, 25);
             this.date1.TabIndex = 37;

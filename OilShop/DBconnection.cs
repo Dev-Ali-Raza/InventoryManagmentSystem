@@ -10,8 +10,8 @@ namespace OilShop
     {
         public string MyConnection()
         {
-            string con = @"Data Source=.;Initial Catalog=metalsdb;Integrated Security=True;TrustServerCertificate=True";
-          //  string con = @"Data Source=DESKTOP-NFB7HPQ\SQLEXPRESS;Initial Catalog=FJT;Integrated Security=True";
+            string con = @"Data Source=DESKTOP-E3KGK1M;Initial Catalog=metalsdb;Integrated Security=True;TrustServerCertificate=True";
+          //  string con = @"Data Source=.;Initial Catalog=metalsdb;Integrated Security=True;TrustServerCertificate=True";
             return con;
         }
     }
