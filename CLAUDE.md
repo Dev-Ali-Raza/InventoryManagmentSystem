@@ -8,6 +8,7 @@ WinForms C# (.NET Framework **4.8**) desktop inventory/billing app. Originally *
 
 ## Database
 - Local SQL Server default instance. App DB = **`Factory`** (restored from a wiped copy of `Fjt`, so it has the full FJT schema with no data). Connect: `sqlcmd -S . -E -C -d Factory`.
+- **Setting up a new machine / the client's PC:** restore or create the DB, then run `OilShop/FactorySetup.sql` (`sqlcmd -S . -E -C -d Factory -i FactorySetup.sql`). It creates `tblConversion` + indexes, seeds the RAW/FINISHED types, clears NULL qty/cost, and rebuilds stock from history. It is safe to re-run.
 - Connection string is in `OilShop/DBconnection.cs`.
 - Login table `tbllogin`: `admin`/`admin`, `ali`/`ali`.
 - `tblProduct.ptype` is the RAW/FINISHED classifier and drives the whole conversion module. The Product screen forces it to a `DropDownList` containing exactly `RAW` and `FINISHED`. New products are inserted with `qty/cprice/sprice/amount = 0` (never NULL — NULL crashed `double.Parse` in the conversion screen).
