@@ -139,7 +139,7 @@
             this.textBox1.ReadOnly = true;
             this.textBox1.Size = new System.Drawing.Size(237, 50);
             this.textBox1.TabIndex = 6;
-            this.textBox1.Text = "GM TRADERS";
+            this.textBox1.Text = "Ali Traders";
             // 
             // pictureBox1
             // 
@@ -204,7 +204,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(331, 47);
             this.label1.TabIndex = 9;
-            this.label1.Text = "Faisal Javed Traders";
+            this.label1.Text = "Ali Traders";
             // 
             // frmDisplay
             // 

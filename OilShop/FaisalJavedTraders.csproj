@@ -379,11 +379,13 @@
     </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
+  <!-- The app loads reports at runtime from Application.StartupPath\Reports\, so deploy the
+       source .rdlc files there on every build - otherwise edits never reach the running app. -->
+  <Target Name="CopyRdlcReports" AfterTargets="Build">
+    <ItemGroup>
+      <RdlcFiles Include="$(ProjectDir)*.rdlc" />
+    </ItemGroup>
+    <MakeDir Directories="$(OutDir)Reports" />
+    <Copy SourceFiles="@(RdlcFiles)" DestinationFolder="$(OutDir)Reports" SkipUnchangedFiles="false" />
   </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
 </Project>
