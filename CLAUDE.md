@@ -1,6 +1,6 @@
-# CLAUDE.md — Factory client (raw → finished manufacturing)
+# CLAUDE.md — "Ali Traders" (Factory client, raw → finished manufacturing)
 
-WinForms C# (.NET Framework **4.8**) desktop inventory/billing app. Originally **Faisal Javed Traders (FJT)**, an oil/soda shop app; namespace is still `OilShop`. This branch is repurposed for a client who runs a **factory + shop**: they purchase raw material, convert it into finished goods, and sell the finished goods.
+WinForms C# (.NET Framework **4.8**) desktop inventory/billing app. Originally **Faisal Javed Traders (FJT)**, an oil/soda shop app; namespace is still `OilShop`. This branch is repurposed for **Ali Traders**, a client who runs a **factory + shop**: they purchase raw material, convert it into finished goods, and sell the finished goods.
 
 ## Repo & branches
 - The **git repo is the inner folder** `InventoryManagmentSystem/` (the outer `InventoryManagement/` is NOT a repo). All source is under `OilShop/`.
@@ -17,10 +17,24 @@ WinForms C# (.NET Framework **4.8**) desktop inventory/billing app. Originally *
   `side` is `RAW` (material consumed), `FIN` (goods produced) or `EXP` (cash charge such as milling/labour/cartage — `qty = 0`, cost only, never touches stock).
   Indexes: `IX_tblConversion_ConvNo`, `IX_tblConversion_pcode_Date`; matching `(pcode, Date)` indexes exist on `tblPurchase` and `tblSale`.
 
+## Branding — "Ali Traders"
+The name lives in exactly three code spots plus the reports; there is no central constant:
+- `frmDisplay.Designer.cs` — `label1.Text` (main dashboard title) **and** `textBox1.Text` (second heading, which used to read "GM TRADERS" from an even older client).
+- `frmBillBook.Designer.cs` — `label14.Text`.
+- All ten `OilShop/*.rdlc` reports — a `<Value>Ali Traders</Value>` textbox in each header (previously `F.J Traders`).
+
+Not renamed, deliberately: the **assembly / exe is still `FaisalJavedTraders.exe`** (referenced by the `.sln` and the csproj `AssemblyName`) — internal only, never shown to the user. `frmDisplay` also has a **banner `pictureBox1` image** behind the title; if a future client's name is drawn into that bitmap it cannot be changed from code, it needs a replacement image in the form's resources.
+
 ## Build & run
 - MSBuild: `"C:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Current\Bin\MSBuild.exe" FaisalJavedTraders.sln /p:Configuration=Debug`
 - Output: `OilShop\bin\Debug\FaisalJavedTraders.exe`.
 - ReportViewer refs point at `..\packages\Microsoft.ReportViewer.Runtime.{Common,WinForms}.12.0.2402.15` (the GAC copies are absent on this machine).
+
+## Reports (RDLC)
+- Source `.rdlc` files live in `OilShop/`, but the app loads them **at runtime** from `Application.StartupPath\Reports\` i.e. `OilShop\bin\Debug\Reports\` (see `BillPrintInvoice.cs` / `frmReportViewer.cs`).
+- ⚠️ Originally **nothing copied them there**, so editing a source report changed nothing in the running app — you were editing a file the app never reads, and the two copies had silently drifted. A **`CopyRdlcReports`** target (`AfterTargets="Build"`) was added on this branch to deploy them. So now: **edit the source `.rdlc` → rebuild → it deploys.** `bin/` is gitignored, so only the source copies are committed.
+- Sale invoice = `Report1.rdlc`; purchase invoice = `SaleInvoice.rdlc`; list reports use `DailySale.rdlc` / `DailyPurchase.rdlc`; plus `ledgerReport`, `CashBookReport`, `Stock`, `ProfitRatio`, `Report2`, `SodaReport`.
+- `rd:SchemaPath` entries inside the RDLCs still point at an old "GM TRADERS" project folder — that is design-time metadata, harmless, leave it.
 
 ## Costing — read this before touching any price logic
 `OilShop/Costing.cs` owns cost price. **Never nudge `tblProduct.cprice` from a voucher handler** — that is exactly what was broken before (see below). Instead call `Costing.Recalc(pcode)` after the voucher is committed, or `Costing.RecalcAll()` to repair everything.
@@ -78,4 +92,5 @@ A conversion is treated as a **sale of the raw at cost** and a **purchase of the
 - Adding a WinForms control = edits in 4 spots of `*.Designer.cs` (instantiate, configure, `Controls.Add`, field declaration) — plus the `.csproj` for a whole new form (and an `EmbeddedResource` entry if it has a `.resx`).
 - Do **not** screen-capture the desktop on this machine — it grabs unrelated/other-session windows. Verify by building, launching, and checking the process; verify data by querying `Factory` with `sqlcmd`.
 - Grid cells are re-parsed with `double.Parse`, so format them plainly (`"0.##"`, `"0.00"`) — never with thousands separators.
-- RDLC reports live in `OilShop/` and are copied to `bin\Debug\Reports\` by the `CopyRdlcReports` MSBuild target.
+- The app opens on a **login dialog**; closing it exits the process with code 0. When verifying a launch, a clean exit shortly after start usually means the login window was dismissed, not a crash.
+- `frmProduct`'s S/D buttons still write to `tblProductType`, but the type combo is hardcoded to RAW/FINISHED, so any type added there will not appear.
