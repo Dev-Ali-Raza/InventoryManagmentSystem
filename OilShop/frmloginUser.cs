@@ -74,7 +74,7 @@ namespace OilShop
                 {
                     dr.Close();
                     cn.Close();
-                    MessageBox.Show("YOU SOFTWARE LIMIT IS FINISH. PLEASE CONTACT TO DEVELOPER. ALI RAZA 03127358583"); 
+                    MessageBox.Show("YOU SOFTWARE LIMIT IS FINISH. PLEASE CONTACT TO DEVELOPER. ALI RAZA 03133623757"); 
                 }
 
 
@@ -116,7 +116,7 @@ namespace OilShop
 
             //if (result == 1)
             //{
-            //    MessageBox.Show("YOU SOFTWARE LIMIT IS FINISH. PLEASE CONTACT TO DEVELOPER. ALI RAZA 03127358583");
+            //    MessageBox.Show("YOU SOFTWARE LIMIT IS FINISH. PLEASE CONTACT TO DEVELOPER. ALI RAZA 03133623757");
 
             //    cn.Open();
             //    cm = new SqlCommand("update tbllogin set status = 'Block' ", cn);

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <Body>
     <ReportItems>
@@ -712,7 +712,7 @@
           <Paragraph>
             <TextRuns>
               <TextRun>
-                <Value>SOFTWARE DEVELOPED BY ALI RAZA 03127358583</Value>
+                <Value>SOFTWARE DEVELOPED BY ALI RAZA 03133623757</Value>
                 <Style>
                   <FontFamily>calibri</FontFamily>
                   <FontSize>8pt</FontSize>
@@ -978,7 +978,7 @@
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>F.J Traders</Value>
+                  <Value>Gareeb Nawaz Traders</Value>
                   <Style>
                     <FontFamily>Calibri</FontFamily>
                     <FontSize>20pt</FontSize>
@@ -989,9 +989,9 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox1</rd:DefaultName>
-          <Left>3.11981in</Left>
+          <Left>2.47849in</Left>
           <Height>0.375in</Height>
-          <Width>1.46736in</Width>
+          <Width>2.75000in</Width>
           <Style>
             <Border>
               <Style>None</Style>
