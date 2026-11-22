@@ -46,7 +46,7 @@ namespace OilShop
                 this.reportViewer1.LocalReport.ReportPath = Application.StartupPath + @"\Reports\DailySale.rdlc";
 
                 cn.Open();
-                da.SelectCommand = new SqlCommand("select c.Date,c.Billno,c.cname,c.pcode,p.pname,c.price,c.qty,c.Total from tblSale as c inner join tblProduct as p on c.pcode = p.pcode where Date between '" + fp.date1.Value + "' and '" + fp.date2.Value + "' order by Date ", cn);
+                da.SelectCommand = new SqlCommand("select c.Date,c.Billno,c.cname,c.pcode,p.pname,c.price,c.qty,c.Total from tblSale as c inner join tblProduct as p on c.pcode = p.pcode where Date between '" + fp.date1.Value.ToString("yyyyMMdd") + "' and '" + fp.date2.Value.ToString("yyyyMMdd") + " 23:59:59.997' order by Date ", cn);
                 da.Fill(ds.Tables["tblSale"]);
                 
                 cn.Close();
@@ -107,7 +107,7 @@ namespace OilShop
                 this.reportViewer1.LocalReport.ReportPath = Application.StartupPath + @"\Reports\DailySale.rdlc";
 
                 cn.Open();
-                da.SelectCommand = new SqlCommand("select c.Date,c.Billno,c.cname,c.pcode,p.pname,c.price,c.qty,c.Total from tblSale as c inner join tblProduct as p on c.pcode = p.pcode where cname like '"+fp.customerbox.SelectedValue+"' and Date between '" + fp.date1.Value + "' and '" + fp.date2.Value + "' order by Date ", cn);
+                da.SelectCommand = new SqlCommand("select c.Date,c.Billno,c.cname,c.pcode,p.pname,c.price,c.qty,c.Total from tblSale as c inner join tblProduct as p on c.pcode = p.pcode where cname like '"+fp.customerbox.SelectedValue+"' and Date between '" + fp.date1.Value.ToString("yyyyMMdd") + "' and '" + fp.date2.Value.ToString("yyyyMMdd") + " 23:59:59.997' order by Date ", cn);
                 da.Fill(ds.Tables["tblSale"]);
 
                 cn.Close();
@@ -169,7 +169,7 @@ namespace OilShop
                 this.reportViewer1.LocalReport.ReportPath = Application.StartupPath + @"\Reports\DailySale.rdlc";
 
                 cn.Open();
-                da.SelectCommand = new SqlCommand("select c.Date,c.Billno,c.cname,c.pcode,p.pname,c.price,c.qty,c.Total from tblSale as c inner join tblProduct as p on c.pcode = p.pcode where p.pname like '" + fp.productbox.SelectedValue + "' and Date between '" + fp.date1.Value + "' and '" + fp.date2.Value + "' order by Date ", cn);
+                da.SelectCommand = new SqlCommand("select c.Date,c.Billno,c.cname,c.pcode,p.pname,c.price,c.qty,c.Total from tblSale as c inner join tblProduct as p on c.pcode = p.pcode where p.pname like '" + fp.productbox.SelectedValue + "' and Date between '" + fp.date1.Value.ToString("yyyyMMdd") + "' and '" + fp.date2.Value.ToString("yyyyMMdd") + " 23:59:59.997' order by Date ", cn);
                 da.Fill(ds.Tables["tblSale"]);
 
                 cn.Close();
@@ -231,7 +231,7 @@ namespace OilShop
                 this.reportViewer1.LocalReport.ReportPath = Application.StartupPath + @"\Reports\DailyPurchase.rdlc";
 
                 cn.Open();
-                da.SelectCommand = new SqlCommand("select c.Date,c.Billno,c.cname,c.pcode,p.pname,c.price,c.qty,c.Total from tblPurchase as c inner join tblProduct as p on c.pcode = p.pcode where Date between '" + fp.date1.Value + "' and '" + fp.date2.Value + "' order by Date ", cn);
+                da.SelectCommand = new SqlCommand("select c.Date,c.Billno,c.cname,c.pcode,p.pname,c.price,c.qty,c.Total from tblPurchase as c inner join tblProduct as p on c.pcode = p.pcode where Date between '" + fp.date1.Value.ToString("yyyyMMdd") + "' and '" + fp.date2.Value.ToString("yyyyMMdd") + " 23:59:59.997' order by Date ", cn);
                 da.Fill(ds.Tables["tblPurchase"]);
 
                 cn.Close();
@@ -292,7 +292,7 @@ namespace OilShop
                 this.reportViewer1.LocalReport.ReportPath = Application.StartupPath + @"\Reports\DailyPurchase.rdlc";
 
                 cn.Open();
-                da.SelectCommand = new SqlCommand("select c.Date,c.Billno,c.cname,c.pcode,p.pname,c.price,c.qty,c.Total from tblPurchase as c inner join tblProduct as p on c.pcode = p.pcode where cname like '" + fp.customerbox.SelectedValue + "' and Date between '" + fp.date1.Value + "' and '" + fp.date2.Value + "' order by Date ", cn);
+                da.SelectCommand = new SqlCommand("select c.Date,c.Billno,c.cname,c.pcode,p.pname,c.price,c.qty,c.Total from tblPurchase as c inner join tblProduct as p on c.pcode = p.pcode where cname like '" + fp.customerbox.SelectedValue + "' and Date between '" + fp.date1.Value.ToString("yyyyMMdd") + "' and '" + fp.date2.Value.ToString("yyyyMMdd") + " 23:59:59.997' order by Date ", cn);
                 da.Fill(ds.Tables["tblPurchase"]);
 
                 cn.Close();
@@ -354,7 +354,7 @@ namespace OilShop
                 this.reportViewer1.LocalReport.ReportPath = Application.StartupPath + @"\Reports\DailyPurchase.rdlc";
 
                 cn.Open();
-                da.SelectCommand = new SqlCommand("select c.Date,c.Billno,c.cname,c.pcode,p.pname,c.price,c.qty,c.Total from tblPurchase as c inner join tblProduct as p on c.pcode = p.pcode where p.pname like '" + fp.productbox.SelectedValue + "' and Date between '" + fp.date1.Value + "' and '" + fp.date2.Value + "' order by Date ", cn);
+                da.SelectCommand = new SqlCommand("select c.Date,c.Billno,c.cname,c.pcode,p.pname,c.price,c.qty,c.Total from tblPurchase as c inner join tblProduct as p on c.pcode = p.pcode where p.pname like '" + fp.productbox.SelectedValue + "' and Date between '" + fp.date1.Value.ToString("yyyyMMdd") + "' and '" + fp.date2.Value.ToString("yyyyMMdd") + " 23:59:59.997' order by Date ", cn);
                 da.Fill(ds.Tables["tblPurchase"]);
 
                 cn.Close();

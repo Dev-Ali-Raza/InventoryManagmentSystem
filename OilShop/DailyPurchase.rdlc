@@ -853,6 +853,82 @@
           <PaddingBottom>2pt</PaddingBottom>
         </Style>
       </Textbox>
+      <Textbox Name="TextboxAvgLbl">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>Avg Rate</Value>
+                <Style>
+                  <FontFamily>Calibri</FontFamily>
+                  <FontSize>12pt</FontSize>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Center</TextAlign>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <Top>1.00584in</Top>
+        <Left>4.98018in</Left>
+        <Height>0.23958in</Height>
+        <Width>0.91785in</Width>
+        <ZIndex>9</ZIndex>
+        <Visibility>
+          <Hidden>=CountDistinct(Fields!pname.Value, "DataSet1") &lt;&gt; 1</Hidden>
+        </Visibility>
+        <Style>
+          <Border>
+            <Style>Solid</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="TextboxAvgVal">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>=Sum(Fields!Total.Value, "DataSet1") / IIF(Sum(Fields!qty.Value, "DataSet1") = 0, 1, Sum(Fields!qty.Value, "DataSet1"))</Value>
+                <Style>
+                  <FontFamily>Calibri</FontFamily>
+                  <FontSize>12pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                  <Format>#,0.00</Format>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Center</TextAlign>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <Top>1.24542in</Top>
+        <Left>4.98018in</Left>
+        <Height>0.23958in</Height>
+        <Width>0.91785in</Width>
+        <ZIndex>10</ZIndex>
+        <Visibility>
+          <Hidden>=CountDistinct(Fields!pname.Value, "DataSet1") &lt;&gt; 1</Hidden>
+        </Visibility>
+        <Style>
+          <Border>
+            <Style>Solid</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
     </ReportItems>
     <Height>1.61333in</Height>
     <Style />
@@ -871,7 +947,7 @@
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>F.J Traders</Value>
+                  <Value>Kashif Traders</Value>
                   <Style>
                     <FontFamily>Calibri</FontFamily>
                     <FontSize>20pt</FontSize>
@@ -882,9 +958,9 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox1</rd:DefaultName>
-          <Left>3.41707in</Left>
+          <Left>2.67749in</Left>
           <Height>0.375in</Height>
-          <Width>1.27084in</Width>
+          <Width>2.75000in</Width>
           <Style>
             <Border>
               <Style>None</Style>
@@ -935,6 +1011,52 @@
         </Border>
       </Style>
     </PageHeader>
+    <PageFooter>
+      <Height>0.25in</Height>
+      <PrintOnFirstPage>true</PrintOnFirstPage>
+      <PrintOnLastPage>true</PrintOnLastPage>
+      <ReportItems>
+        <Textbox Name="txtDevFooter">
+          <CanGrow>true</CanGrow>
+          <KeepTogether>true</KeepTogether>
+          <Paragraphs>
+            <Paragraph>
+              <TextRuns>
+                <TextRun>
+                  <Value>Design and developed by FRSOFTWARESOLUTIONS.com</Value>
+                  <Style>
+                    <FontFamily>Calibri</FontFamily>
+                    <FontSize>8pt</FontSize>
+                    <FontWeight>Bold</FontWeight>
+                  </Style>
+                </TextRun>
+              </TextRuns>
+              <Style>
+                <TextAlign>Center</TextAlign>
+              </Style>
+            </Paragraph>
+          </Paragraphs>
+          <Top>0in</Top>
+          <Left>0in</Left>
+          <Height>0.23in</Height>
+          <Width>8.03582in</Width>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+            <PaddingLeft>2pt</PaddingLeft>
+            <PaddingRight>2pt</PaddingRight>
+            <PaddingTop>2pt</PaddingTop>
+            <PaddingBottom>2pt</PaddingBottom>
+          </Style>
+        </Textbox>
+      </ReportItems>
+      <Style>
+        <Border>
+          <Style>None</Style>
+        </Border>
+      </Style>
+    </PageFooter>
     <LeftMargin>0.2in</LeftMargin>
     <TopMargin>0.2in</TopMargin>
     <BottomMargin>0.2in</BottomMargin>

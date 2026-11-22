@@ -23,13 +23,32 @@ namespace OilShop
         {
             InitializeComponent();
             cn = new SqlConnection(dbcon.MyConnection());
+            pcode.ReadOnly = true;
+        }
+
+        // Auto-generate the next product code: highest numeric pcode + 1
+        public void GenerateCode()
+        {
+            try
+            {
+                cn.Open();
+                cm = new SqlCommand("SELECT ISNULL(MAX(TRY_CAST(pcode AS BIGINT)), 0) + 1 FROM tblProduct", cn);
+                pcode.Text = cm.ExecuteScalar().ToString();
+                cn.Close();
+            }
+            catch (Exception ex)
+            {
+                cn.Close();
+                MessageBox.Show(ex.Message);
+            }
         }
 
         private void frmProduct_Load(object sender, EventArgs e)
         {
-            pcode.Focus();
             gettypedata();
             LoadRecords();
+            GenerateCode();
+            pname.Focus();
         }
 
         public void gettypedata()
@@ -98,7 +117,7 @@ namespace OilShop
                     {
 
                         cn.Open();
-                        cm = new SqlCommand("INSERT INTO tblProduct(pcode,pname,ptype) VALUES (@pcode,@pname,@ptype)", cn);
+                        cm = new SqlCommand("INSERT INTO tblProduct(pcode,pname,ptype,qty,cprice,sprice,amount) VALUES (@pcode,@pname,@ptype,0,0,0,0)", cn);
                         cm.Parameters.AddWithValue("@pcode", pcode.Text);
                         cm.Parameters.AddWithValue("@pname", pname.Text);
                         cm.Parameters.AddWithValue("@ptype", ptype.Text);
@@ -124,11 +143,11 @@ namespace OilShop
 
         public void clear()
         {
-            pcode.Clear();
             pname.Clear();
 
             pcode.Enabled = true;
-            pcode.Focus();
+            GenerateCode();
+            pname.Focus();
         }
 
         public void LoadRecords()

@@ -27,6 +27,12 @@ namespace OilShop
 
         private void frmBillBook_Load(object sender, EventArgs e)
         {
+            if (DateTime.Now.Date > new DateTime(2026, 12, 31))
+            {
+                MessageBox.Show("YOU SOFTWARE LIMIT IS FINISH. PLEASE CONTACT TO DEVELOPER. ALI RAZA 03127358583");
+                this.BeginInvoke(new Action(() => this.Close()));
+                return;
+            }
             getbillnosale();
             getcustomer();
             getproductname();
@@ -505,6 +511,8 @@ namespace OilShop
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
+            try
+            {
             if (MessageBox.Show("Are you sure you want to DELETE THIS INVOICE?", "DELETE BILL", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 if (sale.Checked == true)
@@ -572,7 +580,7 @@ namespace OilShop
 
                         if (dt2.Rows.Count > 0)
                         {
-                            if (dt2.Rows[i]["qty"].ToString() == dt1.Rows[i]["qty"].ToString())
+                            if (dt2.Rows[0]["qty"].ToString() == dt1.Rows[i]["qty"].ToString())
                             {
 
                             }
@@ -602,6 +610,12 @@ namespace OilShop
                 }
 
                 MessageBox.Show("INVOICE has been Successfully DELETED. ");
+            }
+            }
+            catch (Exception ex)
+            {
+                cn.Close();
+                MessageBox.Show(ex.Message);
             }
 
         }
@@ -719,7 +733,7 @@ namespace OilShop
 
                                 if (dt2.Rows.Count > 0)
                                 {
-                                    if (dt2.Rows[i]["qty"].ToString() == dt.Rows[i]["qty"].ToString())
+                                    if (dt2.Rows[0]["qty"].ToString() == dt.Rows[i]["qty"].ToString())
                                     {
 
                                     }
@@ -734,17 +748,17 @@ namespace OilShop
                             }
 
                             cn.Open();
-                            cm = new SqlCommand("select cprice from tblProduct  where pcode = '" + this.ledger.Rows[e.RowIndex].Cells[1].Value.ToString() + "'", cn);
+                            cm = new SqlCommand("select ISNULL(cprice,0) as cprice from tblProduct  where pcode = '" + this.ledger.Rows[e.RowIndex].Cells[1].Value.ToString() + "'", cn);
                             dr = cm.ExecuteReader();
-                            dr.Read();
-                            double f = double.Parse(this.ledger.Rows[e.RowIndex].Cells[4].Value.ToString()) - double.Parse(dr["cprice"].ToString());
-                            if (dr.HasRows)
+                            if (dr.Read())
                             {
+                                double f = double.Parse(this.ledger.Rows[e.RowIndex].Cells[4].Value.ToString()) - double.Parse(dr["cprice"].ToString());
                                 dr.Close();
                                 cm = new SqlCommand("Update tblProduct set  cprice = cprice - '" + f + "'   where pcode = '" + this.ledger.Rows[e.RowIndex].Cells[1].Value.ToString() + "'", cn);
                                 cm.ExecuteNonQuery();
                                 
                             }
+                            if (!dr.IsClosed) dr.Close();
                             cn.Close();
 
                             cn.Open();
@@ -1433,7 +1447,7 @@ namespace OilShop
 
                            if (dt2.Rows.Count > 0)
                         {
-                            if (dt2.Rows[i]["qty"].ToString() == dt.Rows[i]["qty"].ToString())
+                            if (dt2.Rows[0]["qty"].ToString() == dt.Rows[i]["qty"].ToString())
                             {
 
                             }

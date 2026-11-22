@@ -284,6 +284,13 @@ namespace OilShop
         }
         private void frmLedger_Load(object sender, EventArgs e)
         {
+            // Default range: last 15 days up to today. Must be set here (after the
+            // control exists on screen); the picker ignores a value set in the constructor.
+            date1.ValueChanged -= date1_ValueChanged;
+            date1.Checked = true;
+            date1.Value = DateTime.Today.AddDays(-15);
+            date1.ValueChanged += date1_ValueChanged;
+
             date1.Focus();
             getcustomer();
         }

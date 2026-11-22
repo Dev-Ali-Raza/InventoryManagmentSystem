@@ -737,7 +737,7 @@
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(256, 37);
             this.label14.TabIndex = 78;
-            this.label14.Text = "Faisal Javed Traders";
+            this.label14.Text = "Kashif Traders";
             // 
             // date1
             // 

@@ -344,7 +344,7 @@ namespace OilShop
 
 
                 cn.Open();
-                cm = new SqlCommand("select Sum(Total) from tblSale where  Date between '" + date1.Value + "' and '" + date2.Value + "'", cn);
+                cm = new SqlCommand("select Sum(Total) from tblSale where  Date between '" + date1.Value.ToString("yyyyMMdd") + "' and '" + date2.Value.ToString("yyyyMMdd") + " 23:59:59.997'", cn);
                 SqlDataAdapter da2 = new SqlDataAdapter(cm);
 
                 da2.Fill(dt2);
@@ -355,7 +355,7 @@ namespace OilShop
          
 
                 cn.Open();
-                cm = new SqlCommand("select Sum(Total) from tblPurchase  where  Date between '" + date1.Value + "' and '" + date2.Value + "'", cn);
+                cm = new SqlCommand("select Sum(Total) from tblPurchase  where  Date between '" + date1.Value.ToString("yyyyMMdd") + "' and '" + date2.Value.ToString("yyyyMMdd") + " 23:59:59.997'", cn);
                 SqlDataAdapter da3 = new SqlDataAdapter(cm);
 
                 da3.Fill(dt3);

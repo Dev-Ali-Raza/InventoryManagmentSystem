@@ -29,6 +29,12 @@ namespace OilShop
 
         private void frmCashBook_Load(object sender, EventArgs e)
         {
+            if (DateTime.Now.Date > new DateTime(2026, 12, 31))
+            {
+                MessageBox.Show("YOU SOFTWARE LIMIT IS FINISH. PLEASE CONTACT TO DEVELOPER. ALI RAZA 03127358583");
+                this.BeginInvoke(new Action(() => this.Close()));
+                return;
+            }
             cname.Focus();
             getcustomer();
             getcustomer1();

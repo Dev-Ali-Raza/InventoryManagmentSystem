@@ -184,7 +184,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(59, 17);
             this.label4.TabIndex = 76;
-            this.label4.Text = "DATE TO";
+            this.label4.Text = "DATE FROM";
             // 
             // label5
             // 
@@ -195,7 +195,7 @@
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(80, 17);
             this.label5.TabIndex = 77;
-            this.label5.Text = "DATE FROM";
+            this.label5.Text = "DATE TO";
             // 
             // label6
             // 
