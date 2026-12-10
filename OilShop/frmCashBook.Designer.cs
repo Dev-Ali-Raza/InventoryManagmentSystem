@@ -101,6 +101,7 @@
             this.button2 = new System.Windows.Forms.Button();
             this.button3 = new System.Windows.Forms.Button();
             this.button4 = new System.Windows.Forms.Button();
+            this.btnPurchase = new System.Windows.Forms.Button();
             this.idrep = new System.Windows.Forms.TextBox();
             this.idpay = new System.Windows.Forms.TextBox();
             this.button5 = new System.Windows.Forms.Button();
@@ -875,13 +876,27 @@
             this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.button3.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button3.ForeColor = System.Drawing.Color.White;
-            this.button3.Location = new System.Drawing.Point(618, 607);
+            this.button3.Location = new System.Drawing.Point(652, 607);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(100, 34);
             this.button3.TabIndex = 72;
             this.button3.Text = "LEDGER";
             this.button3.UseVisualStyleBackColor = false;
             this.button3.Click += new System.EventHandler(this.button3_Click);
+            // 
+            // btnPurchase
+            // 
+            this.btnPurchase.BackColor = System.Drawing.Color.DarkRed;
+            this.btnPurchase.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnPurchase.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPurchase.ForeColor = System.Drawing.Color.White;
+            this.btnPurchase.Location = new System.Drawing.Point(548, 607);
+            this.btnPurchase.Name = "btnPurchase";
+            this.btnPurchase.Size = new System.Drawing.Size(100, 34);
+            this.btnPurchase.TabIndex = 74;
+            this.btnPurchase.Text = "PURCHASE";
+            this.btnPurchase.UseVisualStyleBackColor = false;
+            this.btnPurchase.Click += new System.EventHandler(this.btnPurchase_Click);
             // 
             // button4
             // 
@@ -891,9 +906,9 @@
             this.button4.ForeColor = System.Drawing.Color.White;
             this.button4.Location = new System.Drawing.Point(482, 607);
             this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(99, 34);
+            this.button4.Size = new System.Drawing.Size(62, 34);
             this.button4.TabIndex = 73;
-            this.button4.Text = "BILL BOOK";
+            this.button4.Text = "SALE";
             this.button4.UseVisualStyleBackColor = false;
             this.button4.Click += new System.EventHandler(this.button4_Click);
             // 
@@ -939,6 +954,7 @@
             this.Controls.Add(this.button5);
             this.Controls.Add(this.idpay);
             this.Controls.Add(this.idrep);
+            this.Controls.Add(this.btnPurchase);
             this.Controls.Add(this.button4);
             this.Controls.Add(this.button3);
             this.Controls.Add(this.button2);
@@ -1069,6 +1085,7 @@
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Button button3;
         private System.Windows.Forms.Button button4;
+        private System.Windows.Forms.Button btnPurchase;
         private System.Windows.Forms.TextBox idrep;
         private System.Windows.Forms.TextBox idpay;
         private System.Windows.Forms.Button button5;

@@ -56,6 +56,7 @@
             this.cname = new System.Windows.Forms.ComboBox();
             this.btnPrint = new System.Windows.Forms.Button();
             this.billbook = new System.Windows.Forms.Button();
+            this.btnPurchase = new System.Windows.Forms.Button();
             this.cashbook = new System.Windows.Forms.Button();
             this.FullList = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
@@ -339,6 +340,20 @@
             this.btnPrint.UseVisualStyleBackColor = false;
             this.btnPrint.Click += new System.EventHandler(this.btnPrint_Click);
             // 
+            // btnPurchase
+            // 
+            this.btnPurchase.BackColor = System.Drawing.Color.DarkRed;
+            this.btnPurchase.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnPurchase.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPurchase.ForeColor = System.Drawing.Color.White;
+            this.btnPurchase.Location = new System.Drawing.Point(962, 624);
+            this.btnPurchase.Name = "btnPurchase";
+            this.btnPurchase.Size = new System.Drawing.Size(98, 30);
+            this.btnPurchase.TabIndex = 77;
+            this.btnPurchase.Text = "PURCHASE";
+            this.btnPurchase.UseVisualStyleBackColor = false;
+            this.btnPurchase.Click += new System.EventHandler(this.btnPurchase_Click);
+            // 
             // billbook
             // 
             this.billbook.BackColor = System.Drawing.Color.DarkRed;
@@ -347,9 +362,9 @@
             this.billbook.ForeColor = System.Drawing.Color.White;
             this.billbook.Location = new System.Drawing.Point(866, 624);
             this.billbook.Name = "billbook";
-            this.billbook.Size = new System.Drawing.Size(194, 30);
+            this.billbook.Size = new System.Drawing.Size(92, 30);
             this.billbook.TabIndex = 76;
-            this.billbook.Text = "BILL BOOK";
+            this.billbook.Text = "SALE";
             this.billbook.UseVisualStyleBackColor = false;
             this.billbook.Click += new System.EventHandler(this.billbook_Click);
             // 
@@ -434,6 +449,7 @@
             this.Controls.Add(this.btndebit);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.FullList);
+            this.Controls.Add(this.btnPurchase);
             this.Controls.Add(this.billbook);
             this.Controls.Add(this.cashbook);
             this.Controls.Add(this.btnPrint);
@@ -493,6 +509,7 @@
         public System.Windows.Forms.DateTimePicker date2;
         public System.Windows.Forms.TextBox opnbal;
         private System.Windows.Forms.Button billbook;
+        private System.Windows.Forms.Button btnPurchase;
         private System.Windows.Forms.Button cashbook;
         private System.Windows.Forms.Button FullList;
         private System.Windows.Forms.Button button1;

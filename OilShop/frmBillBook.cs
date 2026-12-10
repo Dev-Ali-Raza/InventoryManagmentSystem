@@ -18,18 +18,33 @@ namespace OilShop
         DBconnection dbcon = new DBconnection();
         SqlDataReader dr;
         Form1 f1;
-        public frmBillBook(Form1 ff)
+        bool isPurchase;
+        public frmBillBook(Form1 ff) : this(ff, false) { }
+        public frmBillBook(Form1 ff, bool purchaseMode)
         {
             InitializeComponent();
             cn = new SqlConnection(dbcon.MyConnection());
             f1 = ff;
+            isPurchase = purchaseMode;
         }
 
         private void frmBillBook_Load(object sender, EventArgs e)
         {
-            getbillnosale();
-            getcustomer();
+            // Mode is chosen by the SALE / PURCHASE button that opened this form.
+            sale.Visible = false;
+            purchase.Visible = false;
+            label2.Text = isPurchase ? "PURCHASE" : "SALE";
+
             getproductname();
+            if (isPurchase)
+            {
+                purchase.Checked = true;   // fires purchase_CheckedChanged: bill no + customers
+            }
+            else
+            {
+                getbillnosale();
+                getcustomer();
+            }
 
             date1.Focus();
 

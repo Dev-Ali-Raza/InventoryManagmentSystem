@@ -33,6 +33,7 @@
             this.btnProduct = new System.Windows.Forms.Button();
             this.btnCashbook = new System.Windows.Forms.Button();
             this.btnBillBook = new System.Windows.Forms.Button();
+            this.btnPurchase = new System.Windows.Forms.Button();
             this.btnledger = new System.Windows.Forms.Button();
             this.btnReport = new System.Windows.Forms.Button();
             this.textBox1 = new System.Windows.Forms.TextBox();
@@ -50,7 +51,7 @@
             this.btnCustomer.ForeColor = System.Drawing.Color.White;
             this.btnCustomer.Location = new System.Drawing.Point(85, 252);
             this.btnCustomer.Name = "btnCustomer";
-            this.btnCustomer.Size = new System.Drawing.Size(1172, 52);
+            this.btnCustomer.Size = new System.Drawing.Size(1172, 46);
             this.btnCustomer.TabIndex = 0;
             this.btnCustomer.Text = "CUSTOMER";
             this.btnCustomer.UseVisualStyleBackColor = false;
@@ -62,9 +63,9 @@
             this.btnProduct.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnProduct.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnProduct.ForeColor = System.Drawing.Color.White;
-            this.btnProduct.Location = new System.Drawing.Point(85, 310);
+            this.btnProduct.Location = new System.Drawing.Point(85, 303);
             this.btnProduct.Name = "btnProduct";
-            this.btnProduct.Size = new System.Drawing.Size(1172, 52);
+            this.btnProduct.Size = new System.Drawing.Size(1172, 46);
             this.btnProduct.TabIndex = 1;
             this.btnProduct.Text = "PRODUCT";
             this.btnProduct.UseVisualStyleBackColor = false;
@@ -76,9 +77,9 @@
             this.btnCashbook.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCashbook.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCashbook.ForeColor = System.Drawing.Color.White;
-            this.btnCashbook.Location = new System.Drawing.Point(85, 368);
+            this.btnCashbook.Location = new System.Drawing.Point(85, 354);
             this.btnCashbook.Name = "btnCashbook";
-            this.btnCashbook.Size = new System.Drawing.Size(1172, 52);
+            this.btnCashbook.Size = new System.Drawing.Size(1172, 46);
             this.btnCashbook.TabIndex = 2;
             this.btnCashbook.Text = "CASH BOOK";
             this.btnCashbook.UseVisualStyleBackColor = false;
@@ -90,13 +91,27 @@
             this.btnBillBook.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBillBook.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnBillBook.ForeColor = System.Drawing.Color.White;
-            this.btnBillBook.Location = new System.Drawing.Point(85, 426);
+            this.btnBillBook.Location = new System.Drawing.Point(85, 405);
             this.btnBillBook.Name = "btnBillBook";
-            this.btnBillBook.Size = new System.Drawing.Size(1172, 52);
+            this.btnBillBook.Size = new System.Drawing.Size(1172, 46);
             this.btnBillBook.TabIndex = 3;
-            this.btnBillBook.Text = "BILL BOOK";
+            this.btnBillBook.Text = "SALE";
             this.btnBillBook.UseVisualStyleBackColor = false;
             this.btnBillBook.Click += new System.EventHandler(this.btnBillBook_Click);
+            // 
+            // btnPurchase
+            // 
+            this.btnPurchase.BackColor = System.Drawing.Color.DarkRed;
+            this.btnPurchase.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPurchase.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPurchase.ForeColor = System.Drawing.Color.White;
+            this.btnPurchase.Location = new System.Drawing.Point(85, 456);
+            this.btnPurchase.Name = "btnPurchase";
+            this.btnPurchase.Size = new System.Drawing.Size(1172, 46);
+            this.btnPurchase.TabIndex = 10;
+            this.btnPurchase.Text = "PURCHASE";
+            this.btnPurchase.UseVisualStyleBackColor = false;
+            this.btnPurchase.Click += new System.EventHandler(this.btnPurchase_Click);
             // 
             // btnledger
             // 
@@ -104,9 +119,9 @@
             this.btnledger.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnledger.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnledger.ForeColor = System.Drawing.Color.White;
-            this.btnledger.Location = new System.Drawing.Point(85, 541);
+            this.btnledger.Location = new System.Drawing.Point(85, 558);
             this.btnledger.Name = "btnledger";
-            this.btnledger.Size = new System.Drawing.Size(1172, 52);
+            this.btnledger.Size = new System.Drawing.Size(1172, 46);
             this.btnledger.TabIndex = 4;
             this.btnledger.Text = "LEDGER";
             this.btnledger.UseVisualStyleBackColor = false;
@@ -118,9 +133,9 @@
             this.btnReport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnReport.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnReport.ForeColor = System.Drawing.Color.White;
-            this.btnReport.Location = new System.Drawing.Point(85, 599);
+            this.btnReport.Location = new System.Drawing.Point(85, 609);
             this.btnReport.Name = "btnReport";
-            this.btnReport.Size = new System.Drawing.Size(1172, 52);
+            this.btnReport.Size = new System.Drawing.Size(1172, 46);
             this.btnReport.TabIndex = 5;
             this.btnReport.Text = "REPORTS";
             this.btnReport.UseVisualStyleBackColor = false;
@@ -155,9 +170,9 @@
             this.btnsodabook.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnsodabook.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnsodabook.ForeColor = System.Drawing.Color.White;
-            this.btnsodabook.Location = new System.Drawing.Point(85, 484);
+            this.btnsodabook.Location = new System.Drawing.Point(85, 507);
             this.btnsodabook.Name = "btnsodabook";
-            this.btnsodabook.Size = new System.Drawing.Size(1172, 52);
+            this.btnsodabook.Size = new System.Drawing.Size(1172, 46);
             this.btnsodabook.TabIndex = 8;
             this.btnsodabook.Text = "SODA BOOK";
             this.btnsodabook.UseVisualStyleBackColor = false;
@@ -188,6 +203,7 @@
             this.Controls.Add(this.textBox1);
             this.Controls.Add(this.btnReport);
             this.Controls.Add(this.btnledger);
+            this.Controls.Add(this.btnPurchase);
             this.Controls.Add(this.btnBillBook);
             this.Controls.Add(this.btnCashbook);
             this.Controls.Add(this.btnProduct);
@@ -213,6 +229,7 @@
         public System.Windows.Forms.Button btnProduct;
         public System.Windows.Forms.Button btnCashbook;
         public System.Windows.Forms.Button btnBillBook;
+        public System.Windows.Forms.Button btnPurchase;
         public System.Windows.Forms.Button btnReport;
         private System.Windows.Forms.PictureBox pictureBox1;
         public System.Windows.Forms.Button btnsodabook;
